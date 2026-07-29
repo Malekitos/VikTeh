@@ -1,10 +1,31 @@
 ---
 import MainLayout from "../layouts/MainLayout.astro";
+import HeroBg from "../images/bg-1.1.png";
+import Navigation from "../components/Navigation.astro";
 ---
 
-<MainLayout title="Главная страница">
-    <h1 class="text-3xl font-extrabold text-slate-900">Добро пожаловать!</h1>
-    <p class="mt-4 text-slate-600">
-        Это контент главной страницы, который подставится вместо тега slot.
-    </p>
+<MainLayout title="Galvenā" activePage="home">
+  <section
+    class="relative min-h-screen overflow-hidden bg-cover bg-center"
+    style={`background-image: url(${HeroBg.src})`}
+  >
+    <div class="mx-auto w-full px-6 py-8 lg:px-10">
+      <Navigation activePage="home" />
+    </div>
+
+    <div
+      class="mx-auto flex min-h-[calc(100vh-170px)] w-full max-w-[1440px] items-end justify-center px-6 pb-12 text-center lg:px-10"
+    >
+      <div class="max-w-5xl text-white">
+        <h1 class="text-5xl font-medium leading-[0.95] md:text-7xl lg:text-8xl">
+          Reliable Ship Supply Across Europe
+        </h1>
+
+        <p class="mt-8 text-base md:text-lg">
+          Delivering marine equipment, spare parts, and technical supplies to
+          ports across Europe.
+        </p>
+      </div>
+    </div>
+  </section>
 </MainLayout>

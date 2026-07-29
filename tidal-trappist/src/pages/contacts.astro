@@ -1,22 +1,10 @@
 ---
-import "../styles/global.css";
+import MainLayout from "../layouts/MainLayout.astro";
 ---
 
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" href="/favicon.ico" />
-    <meta name="viewport" content="width=device-width" />
-    <meta name="generator" content={Astro.generator} />
-    <title>Astro</title>
-  </head>
-  <body>
-    <h1 class="text-3xl font-bold underline">Contacts</h1>
-    <nav class="flex gap-4 mb-8">
-      <a href="/" class="text-blue-600 hover:underline font-bold">Главная</a>
-      <a href="/about" class="text-blue-600 hover:underline">Contact us</a>
-      >
-    </nav>
-  </body>
-</html>
+<MainLayout title="Контакты">
+    <h1 class="text-3xl font-extrabold text-slate-900">Контакты</h1>
+    <p class="mt-4 text-slate-600">
+        А это страница о нас. Навигация сверху появилась сама собой!
+    </p>
+</MainLayout>

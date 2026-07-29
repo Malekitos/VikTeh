@@ -23,37 +23,232 @@ const languages = ["en", "ru", "lv"];
     <h1 class="text-2xl font-bold text-sky-900">VikTeh</h1>
   </div>
 
-  <nav class="flex gap-8" aria-label="Main navigation">
-    <a href="/" class={activePage === "home" ? navActive : navInactive}>
-      Home
-    </a>
+  <nav class="hidden md:flex w-full gap-8 items-center">
+    <div class="navbar flex gap-8 items-center my-0 mx-auto">
+      <a href="/" class={activePage === "home" ? navActive : navInactive}>
+        Home
+      </a>
 
-    <a
-      href="/services"
-      class={activePage === "services" ? navActive : navInactive}
-    >
-      Services
-    </a>
+      <a
+        href="/services"
+        class={activePage === "services" ? navActive : navInactive}
+      >
+        Services
+      </a>
 
-    <a
-      href="/contacts"
-      class={activePage === "contacts" ? navActive : navInactive}
+      <a
+        href="/contacts"
+        class={activePage === "contacts" ? navActive : navInactive}
+      >
+        Contacts
+      </a>
+    </div>
+
+    <div
+      class="flex items-center justify-end gap-2"
+      aria-label="Language selection"
     >
-      Contacts
-    </a>
+      {
+        languages.map((language) => (
+          <a
+            href="#"
+            class={language === activeLang ? langActive : langInactive}
+            aria-current={language === activeLang ? "page" : undefined}
+          >
+            {language.toUpperCase()}
+          </a>
+        ))
+      }
+    </div>
   </nav>
-
-  <div class="flex items-center gap-3" aria-label="Language selection">
-    {
-      languages.map((language) => (
-        <a
-          href="#"
-          class={language === activeLang ? langActive : langInactive}
-          aria-current={language === activeLang ? "page" : undefined}
-        >
-          {language.toUpperCase()}
-        </a>
-      ))
-    }
-  </div>
+  <button
+    id="mobile-menu-button"
+    type="button"
+    class="flex h-10 w-10 items-center justify-center rounded-lg text-sky-900 transition hover:bg-slate-100 md:hidden"
+    aria-label="Open menu"
+    aria-controls="mobile-menu"
+    aria-expanded="false"
+  >
+    <svg class="h-8 w-8" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path
+        d="M4 6H20M4 12H20M4 18H20"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"></path>
+    </svg>
+  </button>
 </header>
+
+<div
+  id="mobile-menu"
+  class="pointer-events-none fixed inset-0 z-50 opacity-0 transition-opacity duration-300 md:hidden"
+  aria-hidden="true"
+>
+  <!-- Затемнение -->
+  <div
+    id="mobile-menu-overlay"
+    class="absolute inset-0 bg-slate-950/50 backdrop-blur-sm"
+  >
+  </div>
+
+  <!-- Панель меню -->
+  <div
+    id="mobile-menu-panel"
+    class="absolute right-0 top-0 flex h-full w-[85%] max-w-sm translate-x-full flex-col bg-white px-6 py-5 shadow-2xl transition-transform duration-300 ease-out"
+  >
+    <!-- Верхняя часть -->
+    <div
+      class="flex items-center justify-between border-b border-slate-200 pb-5"
+    >
+      <div class="flex items-center gap-2">
+        <img src={Logo.src} alt="VikTeh logo" class="h-10 w-10" />
+        <span class="text-2xl font-bold text-sky-900">VikTeh</span>
+      </div>
+
+      <button
+        id="mobile-menu-close"
+        type="button"
+        class="flex h-10 w-10 items-center justify-center rounded-lg text-slate-600 transition hover:bg-slate-100 hover:text-sky-900"
+        aria-label="Close menu"
+      >
+        <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path
+            d="M6 6L18 18M18 6L6 18"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"></path>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Ссылки -->
+    <nav class="mt-8 flex flex-col gap-2" aria-label="Mobile navigation">
+      <a
+        href="/"
+        class:list={[
+          "rounded-xl px-4 py-3 text-lg transition",
+          activePage === "home"
+            ? "bg-sky-900 font-semibold text-white"
+            : "font-medium text-sky-900 hover:bg-sky-50",
+        ]}
+        aria-current={activePage === "home" ? "page" : undefined}
+      >
+        Home
+      </a>
+
+      <a
+        href="/services"
+        class:list={[
+          "rounded-xl px-4 py-3 text-lg transition",
+          activePage === "services"
+            ? "bg-sky-900 font-semibold text-white"
+            : "font-medium text-sky-900 hover:bg-sky-50",
+        ]}
+        aria-current={activePage === "services" ? "page" : undefined}
+      >
+        Services
+      </a>
+
+      <a
+        href="/contacts"
+        class:list={[
+          "rounded-xl px-4 py-3 text-lg transition",
+          activePage === "contacts"
+            ? "bg-sky-900 font-semibold text-white"
+            : "font-medium text-sky-900 hover:bg-sky-50",
+        ]}
+        aria-current={activePage === "contacts" ? "page" : undefined}
+      >
+        Contacts
+      </a>
+    </nav>
+
+    <!-- Языки -->
+    <div class="mt-8 border-t border-slate-200 pt-6">
+      <p
+        class="mb-3 text-sm font-semibold uppercase tracking-wider text-slate-400"
+      >
+        Language
+      </p>
+
+      <div class="flex gap-2">
+        {
+          languages.map((language) => (
+            <a
+              href="#"
+              class:list={[
+                "flex h-10 flex-1 items-center justify-center rounded-lg border font-semibold transition",
+                language === activeLang
+                  ? "border-sky-900 bg-sky-900 text-white"
+                  : "border-slate-200 text-slate-600 hover:border-sky-900 hover:text-sky-900",
+              ]}
+              aria-current={language === activeLang ? "page" : undefined}
+            >
+              {language.toUpperCase()}
+            </a>
+          ))
+        }
+      </div>
+    </div>
+
+    <!-- Нижняя кнопка -->
+    <div class="mt-auto pt-8">
+      <a
+        href="/contacts"
+        class="flex w-full items-center justify-center rounded-xl bg-sky-900 px-5 py-3.5 font-semibold text-white transition hover:bg-sky-800"
+      >
+        Contact us
+      </a>
+    </div>
+  </div>
+</div>
+
+<script>
+  const menu = document.querySelector<HTMLElement>("#mobile-menu");
+  const panel = document.querySelector<HTMLElement>("#mobile-menu-panel");
+  const openButton = document.querySelector<HTMLButtonElement>(
+    "#mobile-menu-button",
+  );
+  const closeButton =
+    document.querySelector<HTMLButtonElement>("#mobile-menu-close");
+  const overlay = document.querySelector<HTMLElement>("#mobile-menu-overlay");
+
+  function openMenu() {
+    if (!menu || !panel || !openButton) return;
+
+    menu.classList.remove("pointer-events-none", "opacity-0");
+    menu.classList.add("opacity-100");
+    panel.classList.remove("translate-x-full");
+
+    menu.setAttribute("aria-hidden", "false");
+    openButton.setAttribute("aria-expanded", "true");
+    document.body.classList.add("overflow-hidden");
+  }
+
+  function closeMenu() {
+    if (!menu || !panel || !openButton) return;
+
+    menu.classList.add("pointer-events-none", "opacity-0");
+    menu.classList.remove("opacity-100");
+    panel.classList.add("translate-x-full");
+
+    menu.setAttribute("aria-hidden", "true");
+    openButton.setAttribute("aria-expanded", "false");
+    document.body.classList.remove("overflow-hidden");
+  }
+
+  openButton?.addEventListener("click", openMenu);
+  closeButton?.addEventListener("click", closeMenu);
+  overlay?.addEventListener("click", closeMenu);
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      closeMenu();
+    }
+  });
+
+  menu?.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", closeMenu);
+  });
+</script>

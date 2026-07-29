@@ -3,7 +3,7 @@ import Logo from "../images/Logo.svg";
 
 const { activePage = "home" } = Astro.props;
 const navBase =
-  "relative pb-1 text-lg text-sky-900 transition-colors after:absolute after:left-1/2 after:-bottom-0.5 after:h-px after:w-0 after:-translate-x-1/2 after:rounded-full after:bg-sky-900 after:transition-all after:duration-300 after:ease-out hover:after:w-full";
+  "relative pb-1 text-lg text-sky-900 transition-colors after:absolute after:left-1/2 after:-bottom-0.5 after:h-[2px] after:w-0 after:-translate-x-1/2 after:rounded-full after:bg-sky-900 after:transition-all after:duration-300 after:ease-out hover:after:w-full";
 const navActive = `${navBase} font-bold`;
 const navInactive = `${navBase} font-medium`;
 

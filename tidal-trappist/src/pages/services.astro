@@ -1,7 +1,30 @@
 ---
 import MainLayout from "../layouts/MainLayout.astro";
+import HeroBg from "../images/bg-services-1.png";
+import Navigation from "../components/Navigation.astro";
 ---
 
 <MainLayout title="Pakalpojumi" activePage="services">
-  <h1>Pakalpojumi</h1>
+  <section
+    class="relative overflow-hidden bg-cover bg-center"
+    style={`background-image: url(${HeroBg.src})`}
+  >
+    <div class="absolute inset-0 bg-black/40"></div>
+    <div class="relative mx-auto w-full px-6 py-8 lg:px-10">
+      <Navigation activePage="services" />
+    </div>
+    <div
+      class="mx-auto relative flex min-h-[calc(100vh-500px)] w-full max-w-[700px] items-left justify-start px-6 pb-12 text-center lg:px-10"
+    >
+      <div class="max-w-5xl text-white">
+        <h1 class="text-5xl font-medium leading-[0.95] md:text-6xl">
+          Ship Supply and Services
+        </h1>
+
+        <p class="mt-4 text-base md:text-lg md:mt-7">
+          Meet our ship supply services and delivery solutions across Europe.
+        </p>
+      </div>
+    </div>
+  </section>
 </MainLayout>

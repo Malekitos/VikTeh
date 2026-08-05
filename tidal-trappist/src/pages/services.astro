@@ -6,22 +6,27 @@ import Navigation from "../components/Navigation.astro";
 
 <MainLayout title="Pakalpojumi" activePage="services">
   <section
-    class="relative overflow-hidden bg-cover bg-center"
+    class="relative flex min-h-[360px] flex-col overflow-hidden bg-cover bg-center md:min-h-[390px] lg:min-h-[400px]"
     style={`background-image: url(${HeroBg.src})`}
   >
+    <!-- Overlay -->
     <div class="absolute inset-0 bg-black/40"></div>
-    <div class="relative mx-auto w-full px-6 py-8 lg:px-10">
+
+    <!-- Navigation -->
+    <div class="relative z-5 mx-auto w-full px-6 py-8 lg:px-10">
       <Navigation activePage="services" />
     </div>
+
+    <!-- Hero content -->
     <div
-      class="mx-auto relative flex min-h-[calc(100vh-500px)] w-full max-w-[700px] items-left justify-start px-6 pb-12 text-center lg:px-10"
+      class="relative z-3 mx-auto flex w-full max-w-[1440px] flex-1 items-center justify-center px-6 pb-10 text-center lg:px-10"
     >
-      <div class="max-w-5xl text-white">
-        <h1 class="text-5xl font-medium leading-[0.95] md:text-6xl">
-          Ship Supply and Services
+      <div class="mx-auto max-w-3xl text-center text-white">
+        <h1 class="text-4xl font-medium leading-tight md:text-5xl lg:text-6xl">
+          Ship Supply & Services
         </h1>
 
-        <p class="mt-4 text-base md:text-lg md:mt-7">
+        <p class="mx-auto mt-5 max-w-2xl text-base md:text-lg">
           Meet our ship supply services and delivery solutions across Europe.
         </p>
       </div>

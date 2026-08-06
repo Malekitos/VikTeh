@@ -126,7 +126,7 @@
 
 <script>
   const modal = document.querySelector("#contact-modal");
-  const openButton = document.querySelector("#open-contact-modal");
+  const openButtons = document.querySelectorAll("[data-open-contact-modal]");
   const closeButton = document.querySelector("#close-contact-modal");
 
   function openModal() {
@@ -149,7 +149,9 @@
     document.body.style.overflow = "";
   }
 
-  openButton?.addEventListener("click", openModal);
+  openButtons.forEach((button) => {
+    button.addEventListener("click", openModal);
+  });
   closeButton?.addEventListener("click", closeModal);
 
   // Закрытие при клике на тёмный фон

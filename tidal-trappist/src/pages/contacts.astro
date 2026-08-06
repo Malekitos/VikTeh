@@ -11,7 +11,7 @@ import ContactModal from "../components/ContactModal.astro";
 
 <MainLayout title="Contacts" activePage="contacts">
   <section
-    class="relative min-h-screen overflow-hidden bg-cover bg-center"
+    class="relative min-h-screen overflow-hidden bg-cover bg-center md:bg-fixed"
     style={`background-image: url(${ContactBg.src})`}
   >
     <!-- overlay -->
@@ -44,7 +44,7 @@ import ContactModal from "../components/ContactModal.astro";
         </p>
 
         <button
-          id="open-contact-modal"
+          data-open-contact-modal
           type="button"
           class="mt-8 rounded-xl bg-white px-6 py-3 text-lg cursor-pointer font-semibold text-sky-900 transition hover:bg-sky-900 hover:text-white"
         >

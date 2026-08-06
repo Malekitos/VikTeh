@@ -14,19 +14,17 @@ import ContactModal from "../components/ContactModal.astro";
     class="relative min-h-screen overflow-hidden bg-cover bg-center"
     style={`background-image: url(${ContactBg.src})`}
   >
-    <!-- overlay -->
     <div class="absolute inset-0 bg-black/40"></div>
 
-    <!-- navigation -->
-    <div class="relative z-10 mx-auto w-full px-6 py-8 lg:px-10">
+    <div
+      class="relative z-10 mx-auto w-full px-4 py-4 md:px-6 md:py-8 lg:px-10"
+    >
       <Navigation activePage="contacts" />
     </div>
 
-    <!-- content -->
     <div
       class="relative py-6 mx-auto grid min-h-[calc(100vh-140px)] w-full max-w-[1440px] items-center gap-12 px-6 pb-12 lg:grid-cols-[1.2fr_0.8fr] lg:px-10"
     >
-      <!-- Left side -->
       <div class="max-w-2xl text-white">
         <p
           class="mb-4 text-sm font-semibold uppercase tracking-[0.25em] text-sky-200"
@@ -59,7 +57,6 @@ import ContactModal from "../components/ContactModal.astro";
         <h2 class="text-3xl font-semibold text-sky-900">Contact information</h2>
 
         <div class="mt-8 space-y-7">
-          <!-- Location -->
           <div class="flex gap-4 items-center">
             <div
               class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-sky-900 text-white"
@@ -73,7 +70,6 @@ import ContactModal from "../components/ContactModal.astro";
             </div>
           </div>
 
-          <!-- Hours -->
           <div class="flex gap-4 items-center">
             <div
               class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-sky-900 text-white"
@@ -86,8 +82,6 @@ import ContactModal from "../components/ContactModal.astro";
               <p class="mt-0 text-slate-600">Monday–Friday: 09:00–18:00</p>
             </div>
           </div>
-
-          <!-- Phone -->
           <div class="flex gap-4 items-center">
             <div
               class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-sky-900 text-white"
@@ -106,7 +100,6 @@ import ContactModal from "../components/ContactModal.astro";
             </div>
           </div>
 
-          <!-- Email -->
           <div class="flex gap-4 items-center">
             <div
               class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-sky-900 text-white"

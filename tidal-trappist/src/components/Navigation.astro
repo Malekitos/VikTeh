@@ -114,7 +114,7 @@ const languages = ["en", "ru", "lv"];
 
   <div
     id="mobile-menu-panel"
-    class="absolute right-0 top-0 flex h-full w-[85%] max-w-sm translate-x-full flex-col bg-white px-6 py-5 shadow-2xl transition-transform duration-300 ease-out"
+    class="absolute right-0 top-0 flex h-full w-[85%] max-w-sm translate-x-full flex-col bg-white px-6 py-5 shadow-2xl transition-transform duration-300 ease-in-out"
   >
     <div
       class="flex items-center justify-between border-b border-slate-200 pb-5"
@@ -256,8 +256,22 @@ const languages = ["en", "ru", "lv"];
   openButton?.addEventListener("click", openMenu);
   closeButton?.addEventListener("click", closeMenu);
   overlay?.addEventListener("click", closeMenu);
-  menu?.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", closeMenu);
+  const mobileNavLinks = menu?.querySelectorAll<HTMLAnchorElement>(
+    'nav[aria-label="Mobile navigation"] a',
+  );
+
+  mobileNavLinks?.forEach((link) => {
+    link.addEventListener("click", (event) => {
+      event.preventDefault();
+
+      const href = link.href;
+
+      closeMenu();
+
+      setTimeout(() => {
+        window.location.href = href;
+      }, 200);
+    });
   });
 
   const navigation = document.querySelector<HTMLElement>("#site-navigation");
@@ -329,11 +343,29 @@ const languages = ["en", "ru", "lv"];
     requestAnimationFrame(updateNavigation);
   }
 
-  measureNavigation();
+  function initNavigation() {
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        measureNavigation();
+      });
+    });
+  }
+
+  initNavigation();
 
   window.addEventListener("scroll", requestNavigationUpdate, { passive: true });
 
   window.addEventListener("resize", measureNavigation);
+
+  window.addEventListener("load", measureNavigation);
+
+  if (placeholder) {
+    const resizeObserver = new ResizeObserver(() => {
+      measureNavigation();
+    });
+
+    resizeObserver.observe(placeholder);
+  }
 
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") {

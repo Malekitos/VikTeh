@@ -4,23 +4,25 @@ import FooterLogo from "../components/icons/FooterLogo.astro";
 import Arrow from "../images/arrow.png";
 ---
 
-<footer class="bg-slate-950 text-white mt-12">
+<footer class="bg-slate-950 text-white mt-0">
   <div class="mx-auto max-w-[1440px] px-6 pt-10 pb-9 lg:px-10">
     <div class="flex justify-between items-start gap-8 flex-col md:flex-row">
-      <div class="max-w-[350px] flex flex-col gap-2">
-        <div class="flex items-center gap-2">
-          <FooterLogo />
-          <h1 class="text-2xl font-bold text-white">VikTeh Baltic</h1>
+      <div class="max-w-[350px]">
+        <div class="flex flex-col gap-2">
+          <div class="flex items-center gap-2">
+            <FooterLogo />
+            <h1 class="text-2xl font-bold text-white">VikTeh Baltic</h1>
+          </div>
+          <p class="text-base text-slate-300">
+            Delivering marine equipment, spare parts, and technical supplies to
+            ports across Europe.
+          </p>
         </div>
-        <p class="text-base text-slate-300">
-          Delivering marine equipment, spare parts, and technical supplies to
-          ports across Europe.
-        </p>
 
         <img
           src={Arrow.src}
           alt="Arrow"
-          class="mt-4 h-14 image-cover cursor-pointer transition hover:translate-x-1"
+          class="mt-2 w-[180px] image-cover cursor-pointer transition hover:translate-x-1"
         />
       </div>
 

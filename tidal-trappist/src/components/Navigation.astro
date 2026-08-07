@@ -283,7 +283,7 @@ const languages = ["en", "ru", "lv"];
   let startTop = 0;
   let startWidth = 0;
 
-  const morphDistance = 120;
+  const morphDistance = 40;
 
   function measureNavigation() {
     if (!navigation || !placeholder) return;
@@ -312,7 +312,7 @@ const languages = ["en", "ru", "lv"];
     const scroll = window.scrollY;
 
     const progress = clamp(scroll / morphDistance);
-    const eased = 1 - Math.pow(1 - progress, 3);
+    const eased = Math.pow(progress, 5);
     const naturalTop = startTop - scroll;
     const top = lerp(naturalTop, 0, eased);
     const left = lerp(startLeft, 0, eased);

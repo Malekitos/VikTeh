@@ -2,10 +2,12 @@
 import MainLayout from "../layouts/MainLayout.astro";
 import HeroBg from "../images/bg-home-1.png";
 import Navigation from "../components/Navigation.astro";
+import AboutBg from "../images/about-bg.png";
 ---
 
 <MainLayout title="Galvenā" activePage="home">
   <section
+    id="home"
     class="relative min-h-screen overflow-hidden bg-cover bg-center"
     style={`background-image: url(${HeroBg.src})`}
   >
@@ -29,4 +31,133 @@ import Navigation from "../components/Navigation.astro";
       </div>
     </div>
   </section>
+  <section class="bg-slate-50 py-16 md:py-20">
+    <div class="mx-auto w-full max-w-[1440px] px-6 lg:px-10">
+      <!-- TOP -->
+      <div class="grid gap-10 md:grid-cols-2 md:gap-16 lg:gap-20 items-start">
+        <!-- Left -->
+        <div>
+          <p
+            class="mb-4 text-sm font-semibold uppercase tracking-[0.25em] text-sky-900"
+          >
+            [ Who we are ]
+          </p>
+
+          <h2
+            class="max-w-xl text-4xl font-medium leading-[1.05] text-slate-950 md:text-5xl lg:text-6xl"
+          >
+            Marine supply that keeps vessels moving
+          </h2>
+        </div>
+
+        <!-- Right -->
+        <div class="max-w-xl space-y-4 text-xl leading-8 text-slate-600">
+          <p>
+            VikTeh Baltic provides marine equipment, spare parts, and technical
+            supplies for vessels across Europe, ensuring reliable delivery to
+            the right port at the right time.
+          </p>
+
+          <p>
+            From individual supply requests to ongoing vessel support, we focus
+            on efficient coordination, dependable delivery, and clear
+            communication. Our goal is to make sourcing and delivery easier for
+            crews and operators across Europe.
+          </p>
+        </div>
+      </div>
+      <!-- IMAGE -->
+      <div
+        id="about-image"
+        class="relative mt-10 h-[290px] overflow-hidden rounded-2xl md:mt-16 md:h-[340px] lg:h-[360px]"
+      >
+        <div
+          id="about-image-bg"
+          class="absolute inset-0 bg-cover bg-center will-change-transform"
+          style={`background-image: url(${AboutBg.src})`}
+        >
+        </div>
+
+        <div
+          class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/0 to-transparent"
+        >
+        </div>
+
+        <!-- points -->
+        <div
+          class="absolute inset-x-0 bottom-8 flex items-end justify-center gap-9 text-white"
+        >
+          <!-- 1 -->
+          <div class="relative py-5 text-center md:px-8 md:py-0">
+            <p class="text-3xl font-medium md:text-4xl lg:text-5xl">
+              Europe-wide
+            </p>
+
+            <p class="mt-2 text-sm uppercase tracking-[0.16em] text-white/70">
+              Delivery coverage
+            </p>
+          </div>
+
+          <div class="h-[5rem] w-px bg-white/70"></div>
+
+          <!-- 2 -->
+          <div class="relative py-5 text-center md:px-8 md:py-0">
+            <p class="text-3xl font-medium md:text-4xl lg:text-5xl">
+              Ship supply
+            </p>
+
+            <p class="mt-2 text-sm uppercase tracking-[0.16em] text-white/70">
+              Equipment & spare parts
+            </p>
+          </div>
+
+          <div class="h-[5rem] w-px bg-white/70"></div>
+
+          <!-- 3 -->
+          <div class="relative py-5 text-center md:px-8 md:py-0">
+            <p class="text-3xl font-medium md:text-4xl lg:text-5xl">
+              Port delivery
+            </p>
+
+            <p class="mt-2 text-sm uppercase tracking-[0.16em] text-white/70">
+              Reliable coordination
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const imageContainer = document.querySelector<HTMLElement>("#about-image");
+
+    const image = document.querySelector<HTMLElement>("#about-image-bg");
+
+    function updateAboutZoom() {
+      if (!imageContainer || !image) return;
+
+      const rect = imageContainer.getBoundingClientRect();
+      const viewportHeight = window.innerHeight;
+
+      const start = viewportHeight;
+      const end = viewportHeight * 0.65;
+
+      const progress = Math.min(
+        Math.max((start - rect.top) / (start - end), 0),
+        1,
+      );
+
+      const scale = 1 + progress * 0.06;
+
+      image.style.transform = `scale(${scale})`;
+    }
+
+    window.addEventListener("scroll", updateAboutZoom, {
+      passive: true,
+    });
+
+    window.addEventListener("resize", updateAboutZoom);
+
+    updateAboutZoom();
+  </script>
 </MainLayout>

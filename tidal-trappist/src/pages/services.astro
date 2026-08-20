@@ -2,6 +2,57 @@
 import MainLayout from "../layouts/MainLayout.astro";
 import HeroBg from "../images/bg-services-1.png";
 import Navigation from "../components/Navigation.astro";
+import ServiceCard from "../components/ServiceCard.astro";
+
+const services = [
+  {
+    id: "technical-supplies",
+    title: "Technical Ship Supplies",
+    description:
+      "Equipment, tools and technical essentials for everyday vessel operations.",
+    image:
+      "https://www.techshipuk.com/wp-content/uploads/2020/06/Homepage-Spare-Parts.jpg",
+  },
+  {
+    id: "spare-parts-equipment",
+    title: "Spare Parts & Equipment",
+    description:
+      "Components and replacement parts for vessel maintenance and repair.",
+    image:
+      "https://columbiagroup.org/wp-content/uploads/2025/08/columbia-group-services-marine-spare-parts-equipment-1-scaled.jpg",
+  },
+  {
+    id: "provisions-bonded-stores",
+    title: "Provisions & Bonded Stores",
+    description:
+      "Food, beverages and essential supplies for crew needs during voyages.",
+    image: "https://appnhsm.com/service02_cf4e4cd57d_5774edb7a2.webp",
+  },
+  {
+    id: "safety-deck-equipment",
+    title: "Safety & Deck Equipment",
+    description:
+      "Safety gear, deck equipment and essential supplies for vessel operations.",
+    image:
+      "https://static.wixstatic.com/media/ae34ca_d4f9342a5c4549619825812131402342~mv2.jpg/v1/fill/w_980,h_560,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/ae34ca_d4f9342a5c4549619825812131402342~mv2.jpg",
+  },
+  {
+    id: "logistics-port-delivery",
+    title: "Logistics & Port Delivery",
+    description:
+      "Coordinated transport and reliable delivery of supplies directly to vessels.",
+    image:
+      "https://www.cevalogistics.com/_ipx/f_jpeg&s_5120x5840/images-spx/ratio_088_x_large_picture/Logistics-16_9.large_.medium_quality.jpg",
+  },
+  {
+    id: "nautical-supplies",
+    title: "Nautical Supplies",
+    description:
+      "Charts, publications and navigation essentials for safe vessel operations.",
+    image:
+      "https://www.nauticalsupplies.com.au/images/home/marine-electronics-raymarine.jpg",
+  },
+];
 ---
 
 <MainLayout title="Pakalpojumi" activePage="services">
@@ -11,7 +62,7 @@ import Navigation from "../components/Navigation.astro";
     style={`background-image: url(${HeroBg.src})`}
   >
     <!-- Overlay -->
-    <div class="absolute inset-0 bg-black/40"></div>
+    <div class="absolute inset-0 bg-black/45"></div>
 
     <!-- Navigation -->
     <div class="relative z-5 mx-auto w-full px-6 py-8 lg:px-10">
@@ -30,6 +81,52 @@ import Navigation from "../components/Navigation.astro";
         <p class="mx-auto mt-5 max-w-2xl text-base md:text-lg">
           Meet our ship supply services and delivery solutions across Europe.
         </p>
+      </div>
+    </div>
+  </section>
+  <section class="bg-slate-50 py-10 md:py-15">
+    <div class="mx-auto w-full max-w-[1440px] px-6 lg:px-10">
+      <div
+        class="grid gap-10 md:grid-cols-2 pb-12 md:gap-16 lg:gap-20 items-start"
+      >
+        <!-- Left -->
+        <div>
+          <p
+            class="mb-3 text-sm font-semibold uppercase tracking-[0.25em] text-sky-900"
+          >
+            [ Our services ]
+          </p>
+
+          <h2
+            class="max-w-xl text-4xl font-medium leading-[1.05] text-slate-950 md:text-5xl lg:text-6xl"
+          >
+            All your vessel needs
+          </h2>
+        </div>
+
+        <!-- Right -->
+        <div class="max-w-xl space-y-3 text-xl leading-8 text-slate-600">
+          <p>
+            From technical equipment and spare parts to provisions and port
+            delivery, we provide reliable supply solutions that help vessels
+            operate smoothly across Europe.
+          </p>
+        </div>
+      </div>
+      <div
+        class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:gap-8 lg:grid-cols-3"
+      >
+        {
+          services.map((service, index) => (
+            <ServiceCard
+              id={service.id}
+              title={service.title}
+              description={service.description}
+              image={service.image}
+              number={index + 1}
+            />
+          ))
+        }
       </div>
     </div>
   </section>

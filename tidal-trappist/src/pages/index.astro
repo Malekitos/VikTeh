@@ -77,15 +77,13 @@ import AboutBg from "../images/about-bg.png";
           style={`background-image: url(${AboutBg.src})`}
         >
         </div>
-
         <div
           class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/0 to-transparent"
         >
         </div>
-
         <!-- points -->
         <div
-          class="absolute inset-x-0 bottom-8 flex items-end justify-center gap-9 text-white"
+          class="absolute inset-x-0 bottom-8 flex items-center justify-center gap-9 text-white"
         >
           <!-- 1 -->
           <div class="relative py-5 text-center md:px-8 md:py-0">
@@ -139,8 +137,8 @@ import AboutBg from "../images/about-bg.png";
       const rect = imageContainer.getBoundingClientRect();
       const viewportHeight = window.innerHeight;
 
-      const start = viewportHeight;
-      const end = viewportHeight * 0.65;
+      const start = viewportHeight * 0.9;
+      const end = viewportHeight * 0.75;
 
       const progress = Math.min(
         Math.max((start - rect.top) / (start - end), 0),

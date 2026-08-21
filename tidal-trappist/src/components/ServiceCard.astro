@@ -55,19 +55,21 @@ const href = `/services/${id}`;
       </h3>
 
       <span
-        class="flex h-12 w-12 shrink-0
-          items-center justify-center
-          rounded-full
-          border border-white/40
-          text-2xl text-white
-          transition-all duration-500
-          group-hover:-translate-y-1
-          group-hover:translate-x-1
-          group-hover:bg-white
-          group-hover:text-sky-900"
+        class="flex h-12 w-12 shrink-0 items-center justify-center
+    rounded-full border border-white/40 text-white
+    transition-all duration-500
+    group-hover:bg-white
+    group-hover:text-sky-900"
         aria-hidden="true"
       >
-        <span class="pb-1"> ↗ </span>
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none">
+          <path
+            d="M7 17L17 7M9 7H17V15"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"></path>
+        </svg>
       </span>
     </div>
 

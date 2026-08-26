@@ -1,9 +1,9 @@
 ---
-const { title, description, image, number, id } = Astro.props;
+const { title, shortDescription, image, number, slug } = Astro.props;
 
 const formattedNumber = String(number).padStart(2, "0");
 
-const href = `/services/${id}`;
+const href = `/services/${slug}`;
 ---
 
 <a
@@ -81,7 +81,7 @@ const href = `/services/${id}`;
         transition-opacity duration-300
         group-hover:opacity-100"
     >
-      {description}
+      {shortDescription}
     </p>
   </div>
 </a>

@@ -1,0 +1,137 @@
+---
+interface Props {
+  images?: string[];
+  title?: string;
+}
+
+const {
+  images = [],
+  title = "Service gallery",
+} = Astro.props;
+
+const hasMultipleImages = images.length > 1;
+const fewImages = images.length <= 4;
+---
+
+{
+  images.length > 0 && (
+    <div class="w-full">
+      <div
+        data-carousel='{ "loadingClasses": "opacity-0" }'
+        class="relative w-full"
+      >
+        <!-- MAIN CAROUSEL -->
+        <div class="carousel overflow-hidden rounded-2xl">
+          <div
+            class="carousel-body h-[240px] opacity-0 md:h-[340px] lg:h-[380px]"
+          >
+            {
+              images.map((image, index) => (
+                <div class="carousel-slide">
+                  <div class="relative h-full w-full overflow-hidden">
+                    <img
+                      src={image}
+                      alt={`${title} — image ${index + 1}`}
+                      class="h-full w-full object-cover"
+                    />
+
+                    <div
+                      class="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/20 to-transparent"
+                    />
+                  </div>
+                </div>
+              ))
+            }
+          </div>
+
+          <!-- ARROWS -->
+          {
+            hasMultipleImages && (
+              <div class="contents">
+                <button
+                  type="button"
+                  class="carousel-prev absolute left-4 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/40 bg-white/90 text-sky-900 shadow-lg backdrop-blur-md transition hover:bg-sky-900 hover:text-white"
+                  aria-label="Previous image"
+                >
+                  <svg
+                    class="h-5 w-5"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M15 18L9 12L15 6"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </button>
+
+                <button
+                  type="button"
+                  class="carousel-next absolute right-4 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/40 bg-white/90 text-sky-900 shadow-lg backdrop-blur-md transition hover:bg-sky-900 hover:text-white"
+                  aria-label="Next image"
+                >
+                  <svg
+                    class="h-5 w-5"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M9 18L15 12L9 6"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </button>
+              </div>
+            )
+          }
+        </div>
+
+        <!-- THUMBNAILS -->
+       {
+  hasMultipleImages && (
+    <div class="mt-3 overflow-hidden">
+      <div
+        class:list={[
+          "carousel-pagination flex gap-3 overflow-x-auto",
+          "[scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+        ]}
+      >
+        {
+          images.map((image, index) => (
+            <button
+              type="button"
+              class:list={[
+                "carousel-pagination-item shrink-0 overflow-hidden rounded-xl border-2 border-transparent opacity-50 transition-all duration-300 hover:opacity-90 carousel-active:border-sky-900 carousel-active:opacity-100",
+
+                fewImages
+                  ? "flex-1 basis-0"
+                  : "w-[90px] sm:w-[110px] md:w-[135px]",
+                
+                "h-16 sm:h-20 md:h-24",
+              ]}
+              aria-label={`Show image ${index + 1}`}
+            >
+              <img
+                src={image}
+                alt=""
+                class="h-full w-full object-cover"
+              />
+            </button>
+          ))
+        }
+      </div>
+    </div>
+  )
+}
+      </div>
+    </div>
+  )
+}

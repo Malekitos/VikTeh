@@ -4,55 +4,7 @@ import HeroBg from "../images/bg-services-1.png";
 import Navigation from "../components/Navigation.astro";
 import ServiceCard from "../components/ServiceCard.astro";
 
-const services = [
-  {
-    id: "technical-supplies",
-    title: "Technical Ship Supplies",
-    description:
-      "Equipment, tools and technical essentials for everyday vessel operations.",
-    image:
-      "https://www.techshipuk.com/wp-content/uploads/2020/06/Homepage-Spare-Parts.jpg",
-  },
-  {
-    id: "spare-parts-equipment",
-    title: "Spare Parts & Equipment",
-    description:
-      "Components and replacement parts for vessel maintenance and repair.",
-    image:
-      "https://columbiagroup.org/wp-content/uploads/2025/08/columbia-group-services-marine-spare-parts-equipment-1-scaled.jpg",
-  },
-  {
-    id: "provisions-bonded-stores",
-    title: "Provisions & Bonded Stores",
-    description:
-      "Food, beverages and essential supplies for crew needs during voyages.",
-    image: "https://appnhsm.com/service02_cf4e4cd57d_5774edb7a2.webp",
-  },
-  {
-    id: "safety-deck-equipment",
-    title: "Safety & Deck Equipment",
-    description:
-      "Safety gear, deck equipment and essential supplies for vessel operations.",
-    image:
-      "https://static.wixstatic.com/media/ae34ca_d4f9342a5c4549619825812131402342~mv2.jpg/v1/fill/w_980,h_560,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/ae34ca_d4f9342a5c4549619825812131402342~mv2.jpg",
-  },
-  {
-    id: "logistics-port-delivery",
-    title: "Logistics & Port Delivery",
-    description:
-      "Coordinated transport and reliable delivery of supplies directly to vessels.",
-    image:
-      "https://www.cevalogistics.com/_ipx/f_jpeg&s_5120x5840/images-spx/ratio_088_x_large_picture/Logistics-16_9.large_.medium_quality.jpg",
-  },
-  {
-    id: "nautical-supplies",
-    title: "Nautical Supplies",
-    description:
-      "Charts, publications and navigation essentials for safe vessel operations.",
-    image:
-      "https://www.nauticalsupplies.com.au/images/home/marine-electronics-raymarine.jpg",
-  },
-];
+import { services } from "../data/services.js";
 ---
 
 <MainLayout title="Pakalpojumi" activePage="services">
@@ -84,7 +36,7 @@ const services = [
       </div>
     </div>
   </section>
-  <section class="bg-slate-50 py-10 md:py-15">
+  <section class="bg-slate-50 py-10 md:py-16">
     <div class="mx-auto w-full max-w-[1440px] px-6 lg:px-10">
       <div
         class="grid gap-10 md:grid-cols-2 pb-12 md:gap-16 lg:gap-20 items-start"
@@ -119,14 +71,59 @@ const services = [
         {
           services.map((service, index) => (
             <ServiceCard
-              id={service.id}
+              slug={service.slug}
               title={service.title}
-              description={service.description}
+              shortDescription={service.shortDescription}
               image={service.image}
               number={index + 1}
             />
           ))
         }
+      </div>
+    </div>
+  </section>
+  <section class="bg-sky-50 py-16 text-slate-950 mt-4">
+    <div
+      class="mx-auto grid w-full max-w-[1440px] gap-12 px-6
+           md:grid-cols-2 md:gap-16 lg:px-10"
+    >
+      <div>
+        <p
+          class="mb-4 text-sm font-semibold uppercase tracking-[0.25em]
+               text-sky-900"
+        >
+          [ Supply & delivery ]
+        </p>
+
+        <h2
+          class="max-w-xl text-4xl font-medium leading-[1.05]
+               md:text-5xl"
+        >
+          From request to vessel delivery
+        </h2>
+
+        <p class="mt-6 max-w-lg text-lg leading-8 text-slate-600">
+          We coordinate sourcing, preparation and delivery to help ensure the
+          required supplies reach your vessel at the right port and at the right
+          time.
+        </p>
+      </div>
+
+      <div>
+        <div class="border-b border-slate-300/70 py-5 first:pt-0">
+          <span class="text-sm tracking-[0.18em] text-sky-900/60"> 01 </span>
+          <p class="mt-2 text-2xl font-medium text-slate-900">Sourcing</p>
+        </div>
+
+        <div class="border-b border-slate-300/70 py-5">
+          <span class="text-sm tracking-[0.18em] text-sky-900/60"> 02 </span>
+          <p class="mt-2 text-2xl font-medium text-slate-900">Coordination</p>
+        </div>
+
+        <div class="py-5">
+          <span class="text-sm tracking-[0.18em] text-sky-900/60"> 03 </span>
+          <p class="mt-2 text-2xl font-medium text-slate-900">Port delivery</p>
+        </div>
       </div>
     </div>
   </section>

@@ -18,6 +18,9 @@ const { title = "Page", activePage = "home" } = Astro.props;
     <title>{title}</title>
   </head>
   <body class="bg-slate-50 text-slate-900">
+    <script>
+      import "flyonui/flyonui";
+    </script>
     <main>
       <slot />
     </main>

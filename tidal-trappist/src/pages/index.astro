@@ -69,7 +69,10 @@ import AboutBg from "../images/about-bg.png";
       <!-- IMAGE -->
       <div
         id="about-image"
-        class="relative mt-10 h-[290px] overflow-hidden rounded-2xl md:mt-16 md:h-[340px] lg:h-[360px]"
+        class="relative mt-10 min-h-[560px] overflow-hidden rounded-2xl
+         sm:min-h-[600px]
+         md:mt-16 md:min-h-0 md:h-[340px]
+         lg:h-[360px]"
       >
         <div
           id="about-image-bg"
@@ -77,47 +80,99 @@ import AboutBg from "../images/about-bg.png";
           style={`background-image: url(${AboutBg.src})`}
         >
         </div>
+
+        <!-- Затемнение -->
         <div
-          class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/0 to-transparent"
+          class="absolute inset-0
+           bg-gradient-to-t
+           from-slate-950/95
+           via-slate-950/45
+           to-slate-950/5
+           md:from-slate-950
+           md:via-slate-950/0
+           md:to-transparent"
         >
         </div>
-        <!-- points -->
+
+        <!-- POINTS -->
         <div
-          class="absolute inset-x-0 bottom-8 flex items-center justify-center gap-9 text-white"
+          class="absolute inset-x-0 bottom-0
+           flex flex-col px-6 pb-7 text-white
+           md:bottom-8 md:flex-row md:items-center
+           md:justify-center md:gap-9 md:px-0 md:pb-0"
         >
           <!-- 1 -->
-          <div class="relative py-5 text-center md:px-8 md:py-0">
-            <p class="text-3xl font-medium md:text-4xl lg:text-5xl">
+          <div
+            class="relative border-b border-white/25 py-5
+             md:border-0 md:px-8 md:py-0 md:text-center"
+          >
+            <span
+              class="mb-2 block text-xs font-semibold tracking-[0.18em]
+               text-white/55 md:hidden"
+            >
+              01
+            </span>
+
+            <p class="text-2xl font-medium md:text-4xl lg:text-5xl">
               Europe-wide
             </p>
 
-            <p class="mt-2 text-sm uppercase tracking-[0.16em] text-white/70">
+            <p
+              class="mt-2 text-xs uppercase tracking-[0.16em] text-white/70
+                md:text-sm"
+            >
               Delivery coverage
             </p>
           </div>
 
-          <div class="h-[5rem] w-px bg-white/70"></div>
+          <!-- desktop divider -->
+          <div class="hidden h-[5rem] w-px bg-white/70 md:block"></div>
 
           <!-- 2 -->
-          <div class="relative py-5 text-center md:px-8 md:py-0">
-            <p class="text-3xl font-medium md:text-4xl lg:text-5xl">
+          <div
+            class="relative border-b border-white/25 py-5
+             md:border-0 md:px-8 md:py-0 md:text-center"
+          >
+            <span
+              class="mb-2 block text-xs font-semibold tracking-[0.18em]
+               text-white/55 md:hidden"
+            >
+              02
+            </span>
+
+            <p class="text-2xl font-medium md:text-4xl lg:text-5xl">
               Ship supply
             </p>
 
-            <p class="mt-2 text-sm uppercase tracking-[0.16em] text-white/70">
+            <p
+              class="mt-2 text-xs uppercase tracking-[0.16em] text-white/70
+                md:text-sm"
+            >
               Equipment & spare parts
             </p>
           </div>
 
-          <div class="h-[5rem] w-px bg-white/70"></div>
+          <!-- desktop divider -->
+          <div class="hidden h-[5rem] w-px bg-white/70 md:block"></div>
 
           <!-- 3 -->
-          <div class="relative py-5 text-center md:px-8 md:py-0">
-            <p class="text-3xl font-medium md:text-4xl lg:text-5xl">
+          <div class="relative py-5
+             md:px-8 md:py-0 md:text-center">
+            <span
+              class="mb-2 block text-xs font-semibold tracking-[0.18em]
+               text-white/55 md:hidden"
+            >
+              03
+            </span>
+
+            <p class="text-2xl font-medium md:text-4xl lg:text-5xl">
               Port delivery
             </p>
 
-            <p class="mt-2 text-sm uppercase tracking-[0.16em] text-white/70">
+            <p
+              class="mt-2 text-xs uppercase tracking-[0.16em] text-white/70
+                md:text-sm"
+            >
               Reliable coordination
             </p>
           </div>

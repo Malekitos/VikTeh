@@ -72,14 +72,16 @@ import CtaBg from "../images/cta-bg.png";
       <!-- IMAGE -->
       <div
         id="about-image"
-        class="relative mt-10 min-h-[560px] overflow-hidden rounded-2xl
+        class="relative isolate mt-10 min-h-[560px] overflow-hidden rounded-2xl
+         transform-gpu
          sm:min-h-[600px]
          md:mt-16 md:min-h-0 md:h-[340px]
          lg:h-[360px]"
+        style="clip-path: inset(0 round 1rem);"
       >
         <div
           id="about-image-bg"
-          class="absolute inset-0 bg-cover bg-center will-change-transform"
+          class="absolute absolute -inset-[1px] bg-cover bg-center will-change-transform"
           style={`background-image: url(${AboutBg.src})`}
         >
         </div>

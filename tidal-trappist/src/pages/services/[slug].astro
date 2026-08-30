@@ -4,6 +4,7 @@ import Navigation from "../../components/Navigation.astro";
 import { services } from "../../data/services.js";
 import ServiceGallery from "../../components/ServiceGallery.astro";
 import Back from "../../components/icons/Back.astro";
+import Waves from "../../images/nav-bg.png";
 
 export function getStaticPaths() {
   return services.map((service, index) => ({
@@ -40,8 +41,18 @@ const isNext = currentIndex < services.length - 1;
 
 <MainLayout title={service.title} activePage="services">
   <section class="bg-slate-50">
-    <div class="mx-auto w-full bg-slate-950 px-6 py-6 lg:px-10">
-      <Navigation activePage="services" />
+    <div class="relative bg-slate-900 px-6 py-6 lg:px-10">
+      <div
+        class="absolute inset-0 bg-cover bg-center opacity-75"
+        style={`background-image: url(${Waves.src})`}
+      >
+      </div>
+
+      <div class="absolute inset-0 bg-slate-950/35"></div>
+
+      <div class="relative z-10 mx-auto w-full">
+        <Navigation activePage="services" />
+      </div>
     </div>
 
     <!-- Temporary content -->

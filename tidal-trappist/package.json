@@ -12,6 +12,7 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@strapi/client": "^1.6.2",
     "@tailwindcss/vite": "^4.3.3",
     "astro": "^7.1.5",
     "flyonui": "^2.4.1",

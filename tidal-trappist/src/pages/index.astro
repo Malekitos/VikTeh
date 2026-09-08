@@ -6,89 +6,109 @@ import AboutBg from "../images/about-bg.png";
 import FeaturedServices from "../components/FeaturedServices.astro";
 import Work from "../components/Work.astro";
 import CtaBg from "../images/cta-bg.png";
+
+import { client } from "../lib/strapi";
+
+const lang = Astro.currentLocale ?? "lv";
+
+const { data: homedata } = await client.single("home-page").find({
+    locale: lang,
+    populate: {
+        heroImg: true,
+    },
+});
+
+const STRAPI_BASE = "http://localhost:1337";
 ---
 
 <MainLayout title="Galvenā" activePage="home">
-  <section
-    id="home"
-    class="relative min-h-screen overflow-hidden bg-cover bg-center"
-    style={`background-image: url(${HeroBg.src})`}
-  >
-    <div class="absolute inset-0 bg-black/5"></div>
-    <div class="mx-auto relative w-full px-6 py-6 lg:px-10">
-      <Navigation activePage="home" />
-    </div>
-
-    <div
-      class="mx-auto relative flex min-h-[calc(100vh-170px)] w-full max-w-[1440px] items-end justify-center px-6 pb-12 text-center lg:px-10"
+    <section
+        id="home"
+        class="relative min-h-screen overflow-hidden bg-cover bg-center"
+        style={`background-image: url('${STRAPI_BASE}${homedata.heroImg.url}')`}
     >
-      <div class="max-w-5xl text-white">
-        <h1 class="text-5xl font-medium leading-[0.95] md:text-7xl lg:text-8xl">
-          Reliable Ship Supply Across Europe
-        </h1>
-
-        <p class="mt-8 text-base md:text-lg">
-          Delivering marine equipment, spare parts, and technical supplies to
-          ports across Europe.
-        </p>
-      </div>
-    </div>
-  </section>
-  <section class="bg-slate-50 py-16 md:py-20">
-    <div class="mx-auto w-full max-w-[1440px] px-6 lg:px-10">
-      <!-- TOP -->
-      <div class="grid gap-10 md:grid-cols-2 md:gap-16 lg:gap-20 items-start">
-        <!-- Left -->
-        <div>
-          <p
-            class="mb-4 text-sm font-semibold uppercase tracking-[0.25em] text-sky-900"
-          >
-            [ Who we are ]
-          </p>
-
-          <h2
-            class="max-w-xl text-4xl font-medium leading-[1.05] text-slate-950 md:text-5xl lg:text-6xl"
-          >
-            Marine supply that keeps vessels moving
-          </h2>
+        <div class="absolute inset-0 bg-black/5"></div>
+        <div class="mx-auto relative w-full px-6 py-6 lg:px-10">
+            <Navigation activePage="home" />
         </div>
 
-        <!-- Right -->
-        <div class="max-w-xl space-y-4 text-xl leading-8 text-slate-600">
-          <p>
-            VikTeh Baltic provides marine equipment, spare parts, and technical
-            supplies for vessels across Europe, ensuring reliable delivery to
-            the right port at the right time.
-          </p>
+        <div
+            class="mx-auto relative flex min-h-[calc(100vh-170px)] w-full max-w-[1440px] items-end justify-center px-6 pb-12 text-center lg:px-10"
+        >
+            <div class="max-w-5xl text-white">
+                <h1
+                    class="text-5xl font-medium leading-[0.95] md:text-7xl lg:text-8xl"
+                >
+                    {homedata.heroText}
+                </h1>
 
-          <p>
-            From individual supply requests to ongoing vessel support, we focus
-            on efficient coordination, dependable delivery, and clear
-            communication. Our goal is to make sourcing and delivery easier for
-            crews and operators across Europe.
-          </p>
+                <p class="mt-8 text-base md:text-lg">
+                    {homedata.heroDesc}
+                </p>
+            </div>
         </div>
-      </div>
-      <!-- IMAGE -->
-      <div
-        id="about-image"
-        class="relative isolate mt-10 min-h-[560px] overflow-hidden rounded-2xl
+    </section>
+    <section class="bg-slate-50 py-16 md:py-20">
+        <div class="mx-auto w-full max-w-[1440px] px-6 lg:px-10">
+            <!-- TOP -->
+            <div
+                class="grid gap-10 md:grid-cols-2 md:gap-16 lg:gap-20 items-start"
+            >
+                <!-- Left -->
+                <div>
+                    <p
+                        class="mb-4 text-sm font-semibold uppercase tracking-[0.25em] text-sky-900"
+                    >
+                        [ Who we are ]
+                    </p>
+
+                    <h2
+                        class="max-w-xl text-4xl font-medium leading-[1.05] text-slate-950 md:text-5xl lg:text-6xl"
+                    >
+                        Marine supply that keeps vessels moving
+                    </h2>
+                </div>
+
+                <!-- Right -->
+                <div
+                    class="max-w-xl space-y-4 text-xl leading-8 text-slate-600"
+                >
+                    <p>
+                        VikTeh Baltic provides marine equipment, spare parts,
+                        and technical supplies for vessels across Europe,
+                        ensuring reliable delivery to the right port at the
+                        right time.
+                    </p>
+
+                    <p>
+                        From individual supply requests to ongoing vessel
+                        support, we focus on efficient coordination, dependable
+                        delivery, and clear communication. Our goal is to make
+                        sourcing and delivery easier for crews and operators
+                        across Europe.
+                    </p>
+                </div>
+            </div>
+            <!-- IMAGE -->
+            <div
+                id="about-image"
+                class="relative isolate mt-10 min-h-[560px] overflow-hidden rounded-2xl
          transform-gpu
          sm:min-h-[600px]
          md:mt-16 md:min-h-0 md:h-[340px]
          lg:h-[360px]"
-        style="clip-path: inset(0 round 1rem);"
-      >
-        <div
-          id="about-image-bg"
-          class="absolute absolute -inset-[1px] bg-cover bg-center will-change-transform"
-          style={`background-image: url(${AboutBg.src})`}
-        >
-        </div>
+                style="clip-path: inset(0 round 1rem);"
+            >
+                <div
+                    id="about-image-bg"
+                    class="absolute absolute -inset-[1px] bg-cover bg-center will-change-transform"
+                    style={`background-image: url(${AboutBg.src})`}
+                >
+                </div>
 
-        <!-- Затемнение -->
-        <div
-          class="absolute inset-0
+                <!-- Затемнение -->
+                <div
+                    class="absolute inset-0
            bg-gradient-to-t
            from-slate-950/95
            via-slate-950/45
@@ -96,259 +116,267 @@ import CtaBg from "../images/cta-bg.png";
            md:from-slate-950
            md:via-slate-950/0
            md:to-transparent"
-        >
-        </div>
+                >
+                </div>
 
-        <!-- POINTS -->
-        <div
-          class="absolute inset-x-0 bottom-0
+                <!-- POINTS -->
+                <div
+                    class="absolute inset-x-0 bottom-0
            flex flex-col px-6 pb-7 text-white
            md:bottom-8 md:flex-row md:items-center
            md:justify-center md:gap-9 md:px-0 md:pb-0"
-        >
-          <!-- 1 -->
-          <div
-            class="relative border-b border-white/25 py-5
+                >
+                    <!-- 1 -->
+                    <div
+                        class="relative border-b border-white/25 py-5
              md:border-0 md:px-8 md:py-0 md:text-center"
-          >
-            <span
-              class="mb-2 block text-xs font-semibold tracking-[0.18em]
+                    >
+                        <span
+                            class="mb-2 block text-xs font-semibold tracking-[0.18em]
                text-white/55 md:hidden"
-            >
-              01
-            </span>
+                        >
+                            01
+                        </span>
 
-            <p class="text-2xl font-medium md:text-4xl lg:text-5xl">
-              Europe-wide
-            </p>
+                        <p class="text-2xl font-medium md:text-4xl lg:text-5xl">
+                            Europe-wide
+                        </p>
 
-            <p
-              class="mt-2 text-xs uppercase tracking-[0.16em] text-white/70
+                        <p
+                            class="mt-2 text-xs uppercase tracking-[0.16em] text-white/70
                 md:text-sm"
-            >
-              Delivery coverage
-            </p>
-          </div>
+                        >
+                            Delivery coverage
+                        </p>
+                    </div>
 
-          <!-- desktop divider -->
-          <div class="hidden h-[5rem] w-px bg-white/70 md:block"></div>
+                    <!-- desktop divider -->
+                    <div class="hidden h-[5rem] w-px bg-white/70 md:block">
+                    </div>
 
-          <!-- 2 -->
-          <div
-            class="relative border-b border-white/25 py-5
+                    <!-- 2 -->
+                    <div
+                        class="relative border-b border-white/25 py-5
              md:border-0 md:px-8 md:py-0 md:text-center"
-          >
-            <span
-              class="mb-2 block text-xs font-semibold tracking-[0.18em]
+                    >
+                        <span
+                            class="mb-2 block text-xs font-semibold tracking-[0.18em]
                text-white/55 md:hidden"
-            >
-              02
-            </span>
+                        >
+                            02
+                        </span>
 
-            <p class="text-2xl font-medium md:text-4xl lg:text-5xl">
-              Ship supply
-            </p>
+                        <p class="text-2xl font-medium md:text-4xl lg:text-5xl">
+                            Ship supply
+                        </p>
 
-            <p
-              class="mt-2 text-xs uppercase tracking-[0.16em] text-white/70
+                        <p
+                            class="mt-2 text-xs uppercase tracking-[0.16em] text-white/70
                 md:text-sm"
-            >
-              Equipment & spare parts
-            </p>
-          </div>
+                        >
+                            Equipment & spare parts
+                        </p>
+                    </div>
 
-          <!-- desktop divider -->
-          <div class="hidden h-[5rem] w-px bg-white/70 md:block"></div>
+                    <!-- desktop divider -->
+                    <div class="hidden h-[5rem] w-px bg-white/70 md:block">
+                    </div>
 
-          <!-- 3 -->
-          <div class="relative py-5
-             md:px-8 md:py-0 md:text-center">
-            <span
-              class="mb-2 block text-xs font-semibold tracking-[0.18em]
+                    <!-- 3 -->
+                    <div
+                        class="relative py-5
+             md:px-8 md:py-0 md:text-center"
+                    >
+                        <span
+                            class="mb-2 block text-xs font-semibold tracking-[0.18em]
                text-white/55 md:hidden"
-            >
-              03
-            </span>
+                        >
+                            03
+                        </span>
 
-            <p class="text-2xl font-medium md:text-4xl lg:text-5xl">
-              Port delivery
-            </p>
+                        <p class="text-2xl font-medium md:text-4xl lg:text-5xl">
+                            Port delivery
+                        </p>
 
-            <p
-              class="mt-2 text-xs uppercase tracking-[0.16em] text-white/70
+                        <p
+                            class="mt-2 text-xs uppercase tracking-[0.16em] text-white/70
                 md:text-sm"
-            >
-              Reliable coordination
-            </p>
-          </div>
+                        >
+                            Reliable coordination
+                        </p>
+                    </div>
+                </div>
+            </div>
         </div>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <script>
-    const imageContainer = document.querySelector<HTMLElement>("#about-image");
+    <script>
+        const imageContainer =
+            document.querySelector<HTMLElement>("#about-image");
 
-    const image = document.querySelector<HTMLElement>("#about-image-bg");
+        const image = document.querySelector<HTMLElement>("#about-image-bg");
 
-    function updateAboutZoom() {
-      if (!imageContainer || !image) return;
+        function updateAboutZoom() {
+            if (!imageContainer || !image) return;
 
-      const rect = imageContainer.getBoundingClientRect();
-      const viewportHeight = window.innerHeight;
+            const rect = imageContainer.getBoundingClientRect();
+            const viewportHeight = window.innerHeight;
 
-      const start = viewportHeight * 0.9;
-      const end = viewportHeight * 0.75;
+            const start = viewportHeight * 0.9;
+            const end = viewportHeight * 0.75;
 
-      const progress = Math.min(
-        Math.max((start - rect.top) / (start - end), 0),
-        1,
-      );
+            const progress = Math.min(
+                Math.max((start - rect.top) / (start - end), 0),
+                1,
+            );
 
-      const scale = 1 + progress * 0.06;
+            const scale = 1 + progress * 0.06;
 
-      image.style.transform = `scale(${scale})`;
-    }
+            image.style.transform = `scale(${scale})`;
+        }
 
-    window.addEventListener("scroll", updateAboutZoom, {
-      passive: true,
-    });
+        window.addEventListener("scroll", updateAboutZoom, {
+            passive: true,
+        });
 
-    window.addEventListener("resize", updateAboutZoom);
+        window.addEventListener("resize", updateAboutZoom);
 
-    updateAboutZoom();
-  </script>
+        updateAboutZoom();
+    </script>
 
-  <FeaturedServices />
-  <Work />
+    <FeaturedServices />
+    <Work />
 
-  <section id="cta" class="bg-sky-50 px-6 pb-16 lg:px-10 pt-6">
-    <div
-      class="relative mx-auto min-h-[420px] w-full max-w-[1440px]
+    <section id="cta" class="bg-sky-50 px-6 pb-16 lg:px-10 pt-6">
+        <div
+            class="relative mx-auto min-h-[420px] w-full max-w-[1440px]
            overflow-hidden rounded-2xl md:min-h-[460px]"
-    >
-      <!-- Image -->
-      <div
-        id="cta-background"
-        class="absolute inset-0 bg-cover bg-center"
-        style={`background-image: url(${CtaBg.src})`}
-      >
-      </div>
+        >
+            <!-- Image -->
+            <div
+                id="cta-background"
+                class="absolute inset-0 bg-cover bg-center"
+                style={`background-image: url(${CtaBg.src})`}
+            >
+            </div>
 
-      <!-- Overlay -->
-      <div
-        class="absolute inset-0
+            <!-- Overlay -->
+            <div
+                class="absolute inset-0
              bg-gradient-to-r
              from-slate-950/95
              via-slate-950/70
              to-slate-950/25"
-      >
-      </div>
+            >
+            </div>
 
-      <!-- Content -->
-      <div
-        class="relative z-10 flex min-h-[420px] flex-col
+            <!-- Content -->
+            <div
+                class="relative z-10 flex min-h-[420px] flex-col
              justify-between p-7
              md:min-h-[460px] md:p-10
              lg:p-14"
-      >
-        <p
-          class="text-sm font-semibold uppercase
+            >
+                <p
+                    class="text-sm font-semibold uppercase
                tracking-[0.25em] text-white/70"
-        >
-          [ Get in touch ]
-        </p>
+                >
+                    [ Get in touch ]
+                </p>
 
-        <div
-          class="flex flex-col gap-8
+                <div
+                    class="flex flex-col gap-8
                lg:flex-row lg:items-end lg:justify-between"
-        >
-          <div class="max-w-4xl">
-            <h2
-              class="text-4xl font-medium leading-[1.02]
+                >
+                    <div class="max-w-4xl">
+                        <h2
+                            class="text-4xl font-medium leading-[1.02]
                    text-white
                    md:text-5xl
                    lg:text-6xl"
-            >
-              Need supplies for your next port?
-            </h2>
+                        >
+                            Need supplies for your next port?
+                        </h2>
 
-            <p
-              class="mt-5 max-w-2xl text-lg leading-8
+                        <p
+                            class="mt-5 max-w-2xl text-lg leading-8
                    text-white/70"
-            >
-              Tell us what your vessel needs and we'll help coordinate the
-              supply and delivery.
-            </p>
-          </div>
+                        >
+                            Tell us what your vessel needs and we'll help
+                            coordinate the supply and delivery.
+                        </p>
+                    </div>
 
-          <a
-            href="/contacts"
-            class="group inline-flex w-fit shrink-0
+                    <a
+                        href="/contacts"
+                        class="group inline-flex w-fit shrink-0
                  items-center gap-1 md:gap-2 rounded-xl
                  bg-white px-4 py-2
                  text-base font-semibold text-sky-950
                  transition-colors duration-300
                  hover:bg-sky-900 hover:text-white"
-          >
-            Send a request
+                    >
+                        Send a request
 
-            <span
-              class="flex h-7 w-7 md:h-8 md:w-8 items-center justify-center
+                        <span
+                            class="flex h-7 w-7 md:h-8 md:w-8 items-center justify-center
                    rounded-full bg-sky-900 text-white group-hover:bg-white group-hover:text-sky-900"
-            >
-              <svg
-                class="h-3 w-3 md:h-4 md:w-4"
-                viewBox="0 0 24 24"
-                fill="none"
-                aria-hidden="true"
-              >
-                <path
-                  d="M7 17L17 7M9 7H17V15"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"></path>
-              </svg>
-            </span>
-          </a>
+                        >
+                            <svg
+                                class="h-3 w-3 md:h-4 md:w-4"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                aria-hidden="true"
+                            >
+                                <path
+                                    d="M7 17L17 7M9 7H17V15"
+                                    stroke="currentColor"
+                                    stroke-width="2"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"></path>
+                            </svg>
+                        </span>
+                    </a>
+                </div>
+            </div>
         </div>
-      </div>
-    </div>
-  </section>
-  <script>
-    const cta = document.querySelector("#cta");
-    const background = document.querySelector("#cta-background");
+    </section>
+    <script>
+        const cta = document.querySelector("#cta");
+        const background = document.querySelector("#cta-background");
 
-    if (cta instanceof HTMLElement && background instanceof HTMLElement) {
-      let ticking = false;
+        if (cta instanceof HTMLElement && background instanceof HTMLElement) {
+            let ticking = false;
 
-      const update = () => {
-        ticking = false;
+            const update = () => {
+                ticking = false;
 
-        const rect = cta.getBoundingClientRect();
-        const viewport = window.innerHeight;
+                const rect = cta.getBoundingClientRect();
+                const viewport = window.innerHeight;
 
-        const progress = Math.min(
-          Math.max((viewport - rect.top) / (viewport + rect.height), 0),
-          1,
-        );
+                const progress = Math.min(
+                    Math.max(
+                        (viewport - rect.top) / (viewport + rect.height),
+                        0,
+                    ),
+                    1,
+                );
 
-        const scale = 1.06 + progress * 0.04;
+                const scale = 1.06 + progress * 0.04;
 
-        background.style.transform = `scale(${scale})`;
-      };
+                background.style.transform = `scale(${scale})`;
+            };
 
-      const onScroll = () => {
-        if (ticking) return;
+            const onScroll = () => {
+                if (ticking) return;
 
-        ticking = true;
-        requestAnimationFrame(update);
-      };
+                ticking = true;
+                requestAnimationFrame(update);
+            };
 
-      window.addEventListener("scroll", onScroll, { passive: true });
+            window.addEventListener("scroll", onScroll, { passive: true });
 
-      update();
-    }
-  </script>
+            update();
+        }
+    </script>
 </MainLayout>

@@ -19,6 +19,7 @@ const { data: homedata } = await client.single("home-page").find({
     locale: lang,
     populate: {
         heroImg: true,
+        WhoWeAreImg: true,
     },
 });
 
@@ -54,30 +55,17 @@ const titles = { lv: "Galvenā", en: "Home" };
                 <!-- Left -->
                 <div>
                     <p class="mb-4 text-sm font-semibold uppercase tracking-[0.25em] text-sky-900">
-                        [ Who we are ]
+                        {homedata.WhoWeAre}
                     </p>
 
                     <h2 class="max-w-xl text-4xl font-medium leading-[1.05] text-slate-950 md:text-5xl lg:text-6xl">
-                        Marine supply that keeps vessels moving
+                        {homedata.WhoWeAreText}
                     </h2>
                 </div>
 
                 <!-- Right -->
                 <div class="max-w-xl space-y-4 text-xl leading-8 text-slate-600">
-                    <p>
-                        VikTeh Baltic provides marine equipment, spare parts,
-                        and technical supplies for vessels across Europe,
-                        ensuring reliable delivery to the right port at the
-                        right time.
-                    </p>
-
-                    <p>
-                        From individual supply requests to ongoing vessel
-                        support, we focus on efficient coordination, dependable
-                        delivery, and clear communication. Our goal is to make
-                        sourcing and delivery easier for crews and operators
-                        across Europe.
-                    </p>
+                    {homedata.WhoWeAreDesc}
                 </div>
             </div>
             <!-- IMAGE -->
@@ -93,7 +81,7 @@ const titles = { lv: "Galvenā", en: "Home" };
                 <div
                     id="about-image-bg"
                     class="absolute absolute -inset-[1px] bg-cover bg-center will-change-transform"
-                    style={`background-image: url(${AboutBg.src})`}
+                    style={`background-image: url('${STRAPI_BASE}${homedata.WhoWeAreImg.url}')`}
                 ></div>
 
                 <!-- Затемнение -->
@@ -128,14 +116,14 @@ const titles = { lv: "Galvenā", en: "Home" };
                         </span>
 
                         <p class="text-2xl font-medium md:text-4xl lg:text-5xl">
-                            Europe-wide
+                            {homedata.WhoWeAreImgText1}
                         </p>
 
                         <p
                             class="mt-2 text-xs uppercase tracking-[0.16em] text-white/70
                 md:text-sm"
                         >
-                            Delivery coverage
+                            {homedata.WhoWeAreImgDesc1}
                         </p>
                     </div>
 
@@ -155,14 +143,14 @@ const titles = { lv: "Galvenā", en: "Home" };
                         </span>
 
                         <p class="text-2xl font-medium md:text-4xl lg:text-5xl">
-                            Ship supply
+                            {homedata.WhoWeAreImgText2}
                         </p>
 
                         <p
                             class="mt-2 text-xs uppercase tracking-[0.16em] text-white/70
                 md:text-sm"
                         >
-                            Equipment & spare parts
+                            {homedata.WhoWeAreImgDesc2}
                         </p>
                     </div>
 
@@ -182,14 +170,14 @@ const titles = { lv: "Galvenā", en: "Home" };
                         </span>
 
                         <p class="text-2xl font-medium md:text-4xl lg:text-5xl">
-                            Port delivery
+                            {homedata.WhoWeAreImgText3}
                         </p>
 
                         <p
                             class="mt-2 text-xs uppercase tracking-[0.16em] text-white/70
                 md:text-sm"
                         >
-                            Reliable coordination
+                            {homedata.WhoWeAreImgDesc3}
                         </p>
                     </div>
                 </div>

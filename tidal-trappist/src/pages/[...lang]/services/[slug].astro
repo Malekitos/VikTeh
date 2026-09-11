@@ -1,22 +1,22 @@
 ---
-import MainLayout from "../../layouts/MainLayout.astro";
-import Navigation from "../../components/Navigation.astro";
-import { services } from "../../data/services.js";
-import ServiceGallery from "../../components/ServiceGallery.astro";
-import Back from "../../components/icons/Back.astro";
+import MainLayout from "../../../layouts/MainLayout.astro";
+import Navigation from "../../../components/Navigation.astro";
+import { services } from "../../../data/services.js";
+import ServiceGallery from "../../../components/ServiceGallery.astro";
+import Back from "../../../components/icons/Back.astro";
 import Waves from "../../images/nav-bg.png";
 
 export function getStaticPaths() {
-  return services.map((service, index) => ({
-    params: {
-      slug: service.slug,
-    },
+    return services.map((service, index) => ({
+        params: {
+            slug: service.slug,
+        },
 
-    props: {
-      service,
-      number: index + 1,
-    },
-  }));
+        props: {
+            service,
+            number: index + 1,
+        },
+    }));
 }
 
 const { service, number } = Astro.props;
@@ -26,12 +26,12 @@ const formattedNumber = String(number).padStart(2, "0");
 const currentIndex = services.findIndex((item) => item.slug === service.slug);
 
 const targetService =
-  currentIndex < services.length - 1
-    ? services[currentIndex + 1]
-    : services[currentIndex - 1];
+    currentIndex < services.length - 1
+        ? services[currentIndex + 1]
+        : services[currentIndex - 1];
 
 const targetIndex = services.findIndex(
-  (item) => item.slug === targetService.slug,
+    (item) => item.slug === targetService.slug,
 );
 
 const targetNumber = String(targetIndex + 1).padStart(2, "0");
@@ -40,210 +40,211 @@ const isNext = currentIndex < services.length - 1;
 ---
 
 <MainLayout title={service.title} activePage="services">
-  <section class="bg-slate-50">
-    <div class="relative bg-slate-900 px-6 py-6 lg:px-10">
-      <div
-        class="absolute inset-0 bg-cover bg-center opacity-75"
-        style={`background-image: url(${Waves.src})`}
-      >
-      </div>
+    <section class="bg-slate-50">
+        <div class="relative bg-slate-900 px-6 py-6 lg:px-10">
+            <div
+                class="absolute inset-0 bg-cover bg-center opacity-75"
+                style={`background-image: url(${Waves.src})`}
+            ></div>
 
-      <div class="absolute inset-0 bg-slate-950/35"></div>
+            <div class="absolute inset-0 bg-slate-950/35"></div>
 
-      <div class="relative z-10 mx-auto w-full">
-        <Navigation activePage="services" />
-      </div>
-    </div>
+            <div class="relative z-10 mx-auto w-full">
+                <Navigation activePage="services" />
+            </div>
+        </div>
 
-    <!-- Temporary content -->
-    <div
-      class="mx-auto grid w-full max-w-[1440px] items-center gap-12 px-6 pt-10 pb-10 md:pb-16
+        <!-- Temporary content -->
+        <div
+            class="mx-auto grid w-full max-w-[1440px] items-center gap-12 px-6 pt-10 pb-10 md:pb-16
          md:grid-cols-2 md:gap-10 lg:gap-16 lg:px-10"
-    >
-      <div class="min-w-0">
-        <a
-          href="/services"
-          class="group mb-4 inline-flex items-center gap-2
+        >
+            <div class="min-w-0">
+                <a
+                    href="/services"
+                    class="group mb-4 inline-flex items-center gap-2
          text-sm font-medium text-slate-500
          transition-colors hover:text-sky-900"
-        >
-          <Back />
-          All services
-        </a>
-        <p
-          class="mb-4 text-sm font-semibold uppercase tracking-[0.25em] text-sky-900"
-        >
-          [ {formattedNumber} / Service ]
-        </p>
+                >
+                    <Back />
+                    All services
+                </a>
+                <p class="mb-4 text-sm font-semibold uppercase tracking-[0.25em] text-sky-900">
+                    [ {formattedNumber} / Service ]
+                </p>
 
-        <h1
-          class="max-w-xl text-4xl font-medium leading-[1.02] text-slate-950
+                <h1
+                    class="max-w-xl text-4xl font-medium leading-[1.02] text-slate-950
              sm:text-5xl md:text-6xl lg:text-7xl"
-        >
-          {service.title}
-        </h1>
+                >
+                    {service.title}
+                </h1>
 
-        <p class="mt-7 max-w-xl text-lg leading-8 text-slate-600 md:text-xl">
-          {service.shortDescription}
-        </p>
+                <p class="mt-7 max-w-xl text-lg leading-8 text-slate-600 md:text-xl">
+                    {service.shortDescription}
+                </p>
 
-        <p class="mt-5 max-w-xl text-base leading-7 text-slate-500">
-          {service.description}
-        </p>
-      </div>
+                <p class="mt-5 max-w-xl text-base leading-7 text-slate-500">
+                    {service.description}
+                </p>
+            </div>
 
-      <div class="min-w-0 w-full overflow-hidden">
-        <ServiceGallery images={service.gallery} title={service.title} />
-      </div>
-    </div>
-  </section>
-  <section class="bg-white py-10 md:py-16">
-    <div
-      class="mx-auto grid w-full max-w-[1440px] gap-12 px-6
+            <div class="min-w-0 w-full overflow-hidden">
+                <ServiceGallery
+                    images={service.gallery}
+                    title={service.title}
+                />
+            </div>
+        </div>
+    </section>
+    <section class="bg-white py-10 md:py-16">
+        <div
+            class="mx-auto grid w-full max-w-[1440px] gap-12 px-6
            md:grid-cols-2 md:gap-16 lg:px-10"
-    >
-      <div>
-        <p
-          class="mb-4 text-sm font-semibold uppercase
+        >
+            <div>
+                <p
+                    class="mb-4 text-sm font-semibold uppercase
                tracking-[0.25em] text-sky-900"
-        >
-          [ What we supply ]
-        </p>
+                >
+                    [ What we supply ]
+                </p>
 
-        <h2
-          class="max-w-lg text-4xl font-medium leading-[1.05]
+                <h2
+                    class="max-w-lg text-4xl font-medium leading-[1.05]
                text-slate-950 md:text-5xl"
-        >
-          {service.itemsTitle}
-        </h2>
+                >
+                    {service.itemsTitle}
+                </h2>
 
-        <p class="mt-6 max-w-md text-lg leading-8 text-slate-500">
-          {service.itemsDescription}
-        </p>
-      </div>
+                <p class="mt-6 max-w-md text-lg leading-8 text-slate-500">
+                    {service.itemsDescription}
+                </p>
+            </div>
 
-      <div>
-        {
-          service.items.map((item, index) => (
-            <div
-              class="group relative flex items-center gap-6 py-5 md:first:pt-0 md:py-6 
+            <div>
+                {service.items.map((item, index) => (
+                    <div
+                        class="group relative flex items-center gap-6 py-5 md:first:pt-0 md:py-6
                after:absolute after:bottom-0 after:left-0
                after:h-px after:w-full
                after:bg-gradient-to-r
                after:from-slate-300
                after:via-slate-300/60
                after:to-transparent"
-            >
-              <span
-                class="w-8 shrink-0 text-sm font-semibold
+                    >
+                        <span
+                            class="w-8 shrink-0 text-sm font-semibold
                  tracking-[0.15em] text-sky-900/60"
-              >
-                {String(index + 1).padStart(2, "0")}
-              </span>
+                        >
+                            {String(index + 1).padStart(2, "0")}
+                        </span>
 
-              <p
-                class="text-xl font-medium text-slate-800
+                        <p
+                            class="text-xl font-medium text-slate-800
                  transition-colors duration-300
                  group-hover:text-sky-900"
-              >
-                {item}
-              </p>
+                        >
+                            {item}
+                        </p>
+                    </div>
+                ))}
             </div>
-          ))
-        }
-      </div>
-    </div>
-  </section>
-  <section class="bg-slate-50 px-6 pb-16 pt-8 lg:px-10 lg:pb-20">
-    <div class="mx-auto w-full max-w-[1440px]">
-      <a
-        href={`/services/${targetService.slug}`}
-        class="group relative block min-h-[280px] overflow-hidden rounded-2xl md:min-h-[340px]"
-      >
-        <!-- Background image -->
-        <img
-          src={targetService.image}
-          alt={targetService.title}
-          class="absolute inset-0 h-full w-full object-cover
+        </div>
+    </section>
+    <section class="bg-slate-50 px-6 pb-16 pt-8 lg:px-10 lg:pb-20">
+        <div class="mx-auto w-full max-w-[1440px]">
+            <a
+                href={`/services/${targetService.slug}`}
+                class="group relative block min-h-[280px] overflow-hidden rounded-2xl md:min-h-[340px]"
+            >
+                <!-- Background image -->
+                <img
+                    src={targetService.image}
+                    alt={targetService.title}
+                    class="absolute inset-0 h-full w-full object-cover
                transition-transform duration-700
                ease-[cubic-bezier(0.16,1,0.3,1)]
                group-hover:scale-[1.04]"
-        />
+                />
 
-        <!-- Overlay -->
-        <div
-          class="absolute inset-0 bg-gradient-to-r
+                <!-- Overlay -->
+                <div
+                    class="absolute inset-0 bg-gradient-to-r
                from-slate-950/90 via-slate-950/55 to-slate-950/20"
-        >
-        </div>
+                ></div>
 
-        <!-- Content -->
-        <div
-          class="relative flex min-h-[280px] flex-col justify-between
+                <!-- Content -->
+                <div
+                    class="relative flex min-h-[280px] flex-col justify-between
                px-7 py-7 text-white
                md:min-h-[340px] md:px-10 md:py-9
                lg:px-12"
-        >
-          <div class="flex items-center justify-between">
-            <p
-              class="text-sm font-semibold uppercase tracking-[0.25em]
+                >
+                    <div class="flex items-center justify-between">
+                        <p
+                            class="text-sm font-semibold uppercase tracking-[0.25em]
                    text-sky-100"
-            >
-              {isNext ? "[ Next service ]" : "[ Previous service ]"}
-            </p>
+                        >
+                            {isNext
+                                ? "[ Next service ]"
+                                : "[ Previous service ]"}
+                        </p>
 
-            <span
-              class="text-base font-semibold tracking-[0.18em] text-white/75"
-            >
-              {targetNumber}
-            </span>
-          </div>
+                        <span class="text-base font-semibold tracking-[0.18em] text-white/75">
+                            {targetNumber}
+                        </span>
+                    </div>
 
-          <div
-            class="flex flex-col gap-6
+                    <div
+                        class="flex flex-col gap-6
                  md:flex-row md:items-end md:justify-between"
-          >
-            <div>
-              <h2
-                class="max-w-2xl text-4xl font-medium leading-[1.02]
+                    >
+                        <div>
+                            <h2
+                                class="max-w-2xl text-4xl font-medium leading-[1.02]
                      md:text-5xl lg:text-6xl"
-              >
-                {targetService.title}
-              </h2>
+                            >
+                                {targetService.title}
+                            </h2>
 
-              <p
-                class="mt-4 max-w-xl text-base leading-7 text-white/70
+                            <p
+                                class="mt-4 max-w-xl text-base leading-7 text-white/70
                      md:text-lg"
-              >
-                {targetService.shortDescription}
-              </p>
-            </div>
+                            >
+                                {targetService.shortDescription}
+                            </p>
+                        </div>
 
-            <!-- Arrow -->
-            <span
-              class="flex h-14 w-14 shrink-0 items-center justify-center
+                        <!-- Arrow -->
+                        <span
+                            class="flex h-14 w-14 shrink-0 items-center justify-center
                    rounded-full border border-white/40
                    text-white transition-all duration-300
                    group-hover:bg-white
                    group-hover:text-sky-900"
-              aria-hidden="true"
-            >
-              <svg
-                class:list={["h-6 w-6", !isNext && "rotate-180"]}
-                viewBox="0 0 24 24"
-                fill="none"
-              >
-                <path
-                  d="M5 12H19M13 6L19 12L13 18"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"></path>
-              </svg>
-            </span>
-          </div>
+                            aria-hidden="true"
+                        >
+                            <svg
+                                class:list={[
+                                    "h-6 w-6",
+                                    !isNext && "rotate-180",
+                                ]}
+                                viewBox="0 0 24 24"
+                                fill="none"
+                            >
+                                <path
+                                    d="M5 12H19M13 6L19 12L13 18"
+                                    stroke="currentColor"
+                                    stroke-width="2"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                ></path>
+                            </svg>
+                        </span>
+                    </div>
+                </div>
+            </a>
         </div>
-      </a>
-    </div>
-  </section>
+    </section>
 </MainLayout>

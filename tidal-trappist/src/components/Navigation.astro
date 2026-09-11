@@ -1,6 +1,10 @@
 ---
 import Logo from "../images/Logo.svg";
 
+interface Props {
+    activePage?: string;
+}
+
 const { activePage = "home" } = Astro.props;
 
 const navBase =
@@ -9,16 +13,44 @@ const navBase =
 const navActive = `${navBase} font-bold`;
 const navInactive = `${navBase} font-medium`;
 
-const activeLang = "en";
-
 const langBase =
     "flex h-8 w-10 items-center justify-center rounded-md border border-slate-300 font-medium transition-colors";
 
 const langActive = `${langBase} bg-sky-900 text-white`;
-
 const langInactive = `${langBase} bg-white text-gray-600 hover:bg-sky-900 hover:text-white`;
 
-const languages = ["en", "lv"];
+const languages = ["lv", "en"] as const;
+
+// текущий язык из параметра страницы
+const rawLang = Astro.params.lang;
+const lang = rawLang === "en" ? "en" : "lv";
+
+// путь без языкового префикса
+const rawPath = Astro.url.pathname.replace(/^\/(lv|en)/, "") || "/";
+
+function pathForLocale(locale: string) {
+    if (locale === "lv") return rawPath;
+    return `/en${rawPath === "/" ? "" : rawPath}`;
+}
+
+// словарь для статичных UI-текстов
+const dict = {
+    lv: {
+        home: "Sākums",
+        services: "Pakalpojumi",
+        contacts: "Kontakti",
+        contactUs: "Sazināties",
+        language: "Valoda",
+    },
+    en: {
+        home: "Home",
+        services: "Services",
+        contacts: "Contacts",
+        contactUs: "Contact us",
+        language: "Language",
+    },
+};
+const t = dict[lang];
 ---
 
 <div id="navigation-placeholder" class="h-[74px] w-full"></div>
@@ -27,49 +59,46 @@ const languages = ["en", "lv"];
     id="site-navigation"
     class="fixed z-40 border border-slate-100 bg-white/95 shadow-sm backdrop-blur-md top-0 left-0 w-full"
 >
-    <div
-        class="mx-auto flex w-full max-w-[1660px] items-center justify-between px-6 py-4 lg:px-10"
-    >
-        <a href="/" class="flex shrink-0 items-center gap-2">
+    <div class="mx-auto flex w-full max-w-[1660px] items-center justify-between px-6 py-4 lg:px-10">
+        <a href={pathForLocale(lang)} class="flex shrink-0 items-center gap-2">
             <img
                 src={Logo.src}
                 alt="VikTeh logo"
                 class="h-8 w-8 md:h-10 md:w-10"
             />
-
             <span class="text-xl md:text-2xl font-bold text-sky-900">
-                VikTeh Baltic</span
-            >
+                VikTeh Baltic
+            </span>
         </a>
 
         <nav class="hidden w-full items-center gap-8 md:flex">
             <div class="mx-auto flex items-center gap-8">
                 <a
-                    href="/"
+                    href={`/${lang}`}
                     class={activePage === "home" ? navActive : navInactive}
                     aria-current={activePage === "home" ? "page" : undefined}
                 >
-                    Home
+                    {t.home}
                 </a>
 
                 <a
-                    href="/services"
+                    href={`/${lang}/services`}
                     class={activePage === "services" ? navActive : navInactive}
-                    aria-current={activePage === "services"
-                        ? "page"
-                        : undefined}
+                    aria-current={
+                        activePage === "services" ? "page" : undefined
+                    }
                 >
-                    Services
+                    {t.services}
                 </a>
 
                 <a
-                    href="/contacts"
+                    href={`/${lang}/contacts`}
                     class={activePage === "contacts" ? navActive : navInactive}
-                    aria-current={activePage === "contacts"
-                        ? "page"
-                        : undefined}
+                    aria-current={
+                        activePage === "contacts" ? "page" : undefined
+                    }
                 >
-                    Contacts
+                    {t.contacts}
                 </a>
             </div>
 
@@ -77,23 +106,15 @@ const languages = ["en", "lv"];
                 class="flex items-center justify-end gap-2"
                 aria-label="Language selection"
             >
-                {
-                    languages.map((language) => (
-                        <a
-                            href="#"
-                            class={
-                                language === activeLang
-                                    ? langActive
-                                    : langInactive
-                            }
-                            aria-current={
-                                language === activeLang ? "page" : undefined
-                            }
-                        >
-                            {language.toUpperCase()}
-                        </a>
-                    ))
-                }
+                {languages.map((language) => (
+                    <a
+                        href={pathForLocale(language)}
+                        class={language === lang ? langActive : langInactive}
+                        aria-current={language === lang ? "page" : undefined}
+                    >
+                        {language.toUpperCase()}
+                    </a>
+                ))}
             </div>
         </nav>
 
@@ -116,7 +137,8 @@ const languages = ["en", "lv"];
                     stroke="currentColor"
                     stroke-width="2"
                     stroke-linecap="round"
-                    stroke-linejoin="round"></path>
+                    stroke-linejoin="round"
+                ></path>
             </svg>
         </button>
     </div>
@@ -130,21 +152,18 @@ const languages = ["en", "lv"];
     <div
         id="mobile-menu-overlay"
         class="absolute inset-0 bg-slate-950/50 backdrop-blur-sm"
-    >
-    </div>
+    ></div>
 
     <div
         id="mobile-menu-panel"
         class="absolute right-0 top-0 flex h-full w-[85%] max-w-sm translate-x-full flex-col bg-white px-6 py-5 shadow-2xl transition-transform duration-300 ease-in-out"
     >
-        <div
-            class="flex items-center justify-between border-b border-slate-200 pb-5"
-        >
+        <div class="flex items-center justify-between border-b border-slate-200 pb-5">
             <div class="flex items-center gap-2">
                 <img src={Logo.src} alt="VikTeh logo" class="h-10 w-10" />
-
-                <span class="text-xl font-bold text-sky-900">VikTeh Baltic</span
-                >
+                <span class="text-xl font-bold text-sky-900">
+                    VikTeh Baltic
+                </span>
             </div>
 
             <button
@@ -163,14 +182,15 @@ const languages = ["en", "lv"];
                         d="M6 6L18 18M18 6L6 18"
                         stroke="currentColor"
                         stroke-width="2"
-                        stroke-linecap="round"></path>
+                        stroke-linecap="round"
+                    ></path>
                 </svg>
             </button>
         </div>
 
         <nav class="mt-8 flex flex-col gap-2" aria-label="Mobile navigation">
             <a
-                href="/"
+                href={`/${lang}`}
                 class:list={[
                     "rounded-xl px-4 py-3 text-lg transition",
                     activePage === "home"
@@ -179,11 +199,11 @@ const languages = ["en", "lv"];
                 ]}
                 aria-current={activePage === "home" ? "page" : undefined}
             >
-                Home
+                {t.home}
             </a>
 
             <a
-                href="/services"
+                href={`/${lang}/services`}
                 class:list={[
                     "rounded-xl px-4 py-3 text-lg transition",
                     activePage === "services"
@@ -192,11 +212,11 @@ const languages = ["en", "lv"];
                 ]}
                 aria-current={activePage === "services" ? "page" : undefined}
             >
-                Services
+                {t.services}
             </a>
 
             <a
-                href="/contacts"
+                href={`/${lang}/contacts`}
                 class:list={[
                     "rounded-xl px-4 py-3 text-lg transition",
                     activePage === "contacts"
@@ -205,33 +225,29 @@ const languages = ["en", "lv"];
                 ]}
                 aria-current={activePage === "contacts" ? "page" : undefined}
             >
-                Contacts
+                {t.contacts}
             </a>
         </nav>
 
         <div class="mt-8 border-t border-slate-200 pt-6">
-            <p
-                class="mb-3 text-sm font-semibold uppercase tracking-wider text-slate-400"
-            >
-                Language
+            <p class="mb-3 text-sm font-semibold uppercase tracking-wider text-slate-400">
+                {t.language}
             </p>
 
             <div class="flex gap-2">
-                {
-                    languages.map((language) => (
-                        <a
-                            href="#"
-                            class:list={[
-                                "flex h-10 flex-1 items-center justify-center rounded-lg border font-semibold transition",
-                                language === activeLang
-                                    ? "border-sky-900 bg-sky-900 text-white"
-                                    : "border-slate-200 text-slate-600 hover:border-sky-900 hover:text-sky-900",
-                            ]}
-                        >
-                            {language.toUpperCase()}
-                        </a>
-                    ))
-                }
+                {languages.map((language) => (
+                    <a
+                        href={pathForLocale(language)}
+                        class:list={[
+                            "flex h-10 flex-1 items-center justify-center rounded-lg border font-semibold transition",
+                            language === lang
+                                ? "border-sky-900 bg-sky-900 text-white"
+                                : "border-slate-200 text-slate-600 hover:border-sky-900 hover:text-sky-900",
+                        ]}
+                    >
+                        {language.toUpperCase()}
+                    </a>
+                ))}
             </div>
         </div>
 
@@ -241,164 +257,34 @@ const languages = ["en", "lv"];
                 type="button"
                 class="flex w-full items-center justify-center rounded-xl bg-sky-900 px-5 py-3.5 font-semibold text-white transition hover:bg-sky-800"
             >
-                Contact us
+                {t.contactUs}
             </button>
         </div>
     </div>
 </div>
 
 <script>
-    const menu = document.querySelector<HTMLElement>("#mobile-menu");
-    const panel = document.querySelector<HTMLElement>("#mobile-menu-panel");
-    const openButton = document.querySelector<HTMLButtonElement>(
-        "#mobile-menu-button",
-    );
-    const closeButton =
-        document.querySelector<HTMLButtonElement>("#mobile-menu-close");
-    const overlay = document.querySelector<HTMLElement>("#mobile-menu-overlay");
+    const btnOpen = document.getElementById("mobile-menu-button");
+    const btnClose = document.getElementById("mobile-menu-close");
+    const menu = document.getElementById("mobile-menu");
+    const overlay = document.getElementById("mobile-menu-overlay");
+    const panel = document.getElementById("mobile-menu-panel");
 
     function openMenu() {
-        if (!menu || !panel || !openButton) return;
-
+        if (!menu || !panel || !btnOpen) return;
         menu.classList.remove("pointer-events-none", "opacity-0");
-        menu.classList.add("opacity-100");
         panel.classList.remove("translate-x-full");
-        menu.setAttribute("aria-hidden", "false");
-        openButton.setAttribute("aria-expanded", "true");
-
-        document.body.classList.add("overflow-hidden");
+        btnOpen.setAttribute("aria-expanded", "true");
     }
 
     function closeMenu() {
-        if (!menu || !panel || !openButton) return;
+        if (!menu || !panel || !btnOpen) return;
         menu.classList.add("pointer-events-none", "opacity-0");
-        menu.classList.remove("opacity-100");
         panel.classList.add("translate-x-full");
-        menu.setAttribute("aria-hidden", "true");
-        openButton.setAttribute("aria-expanded", "false");
-
-        document.body.classList.remove("overflow-hidden");
+        btnOpen.setAttribute("aria-expanded", "false");
     }
 
-    openButton?.addEventListener("click", openMenu);
-    closeButton?.addEventListener("click", closeMenu);
+    btnOpen?.addEventListener("click", openMenu);
+    btnClose?.addEventListener("click", closeMenu);
     overlay?.addEventListener("click", closeMenu);
-    const mobileNavLinks = menu?.querySelectorAll<HTMLAnchorElement>(
-        'nav[aria-label="Mobile navigation"] a',
-    );
-
-    mobileNavLinks?.forEach((link) => {
-        link.addEventListener("click", (event) => {
-            event.preventDefault();
-
-            const href = link.href;
-
-            closeMenu();
-
-            setTimeout(() => {
-                window.location.href = href;
-            }, 200);
-        });
-    });
-
-    const navigation = document.querySelector<HTMLElement>("#site-navigation");
-    const placeholder = document.querySelector<HTMLElement>(
-        "#navigation-placeholder",
-    );
-
-    let startLeft = 0;
-    let startTop = 0;
-    let startWidth = 0;
-
-    const morphDistance = 40;
-
-    function measureNavigation() {
-        if (!navigation || !placeholder) return;
-        const rect = placeholder.getBoundingClientRect();
-
-        startLeft = rect.left;
-        startWidth = rect.width;
-
-        startTop = rect.top + window.scrollY;
-        updateNavigation();
-    }
-
-    function clamp(value: number) {
-        return Math.min(Math.max(value, 0), 1);
-    }
-
-    function lerp(start: number, end: number, progress: number) {
-        return start + (end - start) * progress;
-    }
-
-    let ticking = false;
-
-    function updateNavigation() {
-        if (!navigation) return;
-
-        const scroll = window.scrollY;
-
-        const progress = clamp(scroll / morphDistance);
-        const eased = Math.pow(progress, 5);
-        const naturalTop = startTop - scroll;
-        const top = lerp(naturalTop, 0, eased);
-        const left = lerp(startLeft, 0, eased);
-        const width = lerp(startWidth, window.innerWidth, eased);
-        const radius = lerp(12, 0, eased);
-
-        navigation.style.top = `${top}px`;
-        navigation.style.left = `${left}px`;
-        navigation.style.width = `${width}px`;
-        navigation.style.borderRadius = `${radius}px`;
-
-        if (progress > 0.25) {
-            navigation.classList.remove("shadow-sm");
-            navigation.classList.add("shadow-lg");
-        } else {
-            navigation.classList.remove("shadow-lg");
-            navigation.classList.add("shadow-sm");
-        }
-
-        ticking = false;
-    }
-
-    function requestNavigationUpdate() {
-        if (ticking) return;
-
-        ticking = true;
-
-        requestAnimationFrame(updateNavigation);
-    }
-
-    function initNavigation() {
-        requestAnimationFrame(() => {
-            requestAnimationFrame(() => {
-                measureNavigation();
-            });
-        });
-    }
-
-    initNavigation();
-
-    window.addEventListener("scroll", requestNavigationUpdate, {
-        passive: true,
-    });
-
-    window.addEventListener("resize", measureNavigation);
-
-    window.addEventListener("load", measureNavigation);
-
-    if (placeholder) {
-        const resizeObserver = new ResizeObserver(() => {
-            measureNavigation();
-        });
-
-        resizeObserver.observe(placeholder);
-    }
-
-    document.addEventListener("keydown", (event) => {
-        if (event.key === "Escape") {
-            closeMenu();
-        }
-    });
 </script>

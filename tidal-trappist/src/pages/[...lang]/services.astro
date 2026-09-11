@@ -1,0 +1,134 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+import HeroBg from "../images/bg-services-1.png";
+import Navigation from "../../components/Navigation.astro";
+import ServiceCard from "../../components/ServiceCard.astro";
+
+import { services } from "../../data/services.js";
+---
+
+<MainLayout title="Pakalpojumi" activePage="services">
+    <section
+        id="home"
+        class="relative flex min-h-[360px] flex-col overflow-hidden bg-cover bg-center md:min-h-[390px] lg:min-h-[400px]"
+        style={`background-image: url(${HeroBg.src})`}
+    >
+        <!-- Overlay -->
+        <div class="absolute inset-0 bg-black/45"></div>
+
+        <!-- Navigation -->
+        <div class="relative z-5 mx-auto w-full px-6 py-6 lg:px-10">
+            <Navigation activePage="services" />
+        </div>
+
+        <!-- Hero content -->
+        <div class="relative z-3 mx-auto flex w-full max-w-[1440px] flex-1 items-center justify-center px-6 pb-10 text-center lg:px-10">
+            <div class="mx-auto max-w-3xl text-center text-white">
+                <h1 class="text-4xl font-medium leading-tight md:text-5xl lg:text-6xl">
+                    Ship Supply & Services
+                </h1>
+
+                <p class="mx-auto mt-5 max-w-2xl text-base md:text-lg">
+                    Meet our ship supply services and delivery solutions across
+                    Europe.
+                </p>
+            </div>
+        </div>
+    </section>
+    <section class="bg-slate-50 py-10 md:py-16">
+        <div class="mx-auto w-full max-w-[1440px] px-6 lg:px-10">
+            <div class="grid gap-6 md:gap-10 md:grid-cols-2 pb-8 md:pb-12 md:gap-16 lg:gap-20 items-start">
+                <!-- Left -->
+                <div>
+                    <p class="mb-3 text-sm font-semibold uppercase tracking-[0.25em] text-sky-900">
+                        [ Our services ]
+                    </p>
+
+                    <h2 class="max-w-xl text-4xl font-medium leading-[1.05] text-slate-950 md:text-5xl lg:text-6xl">
+                        All your vessel needs
+                    </h2>
+                </div>
+
+                <!-- Right -->
+                <div class="max-w-xl space-y-3 text-xl leading-8 text-slate-600">
+                    <p>
+                        From technical equipment and spare parts to provisions
+                        and port delivery, we provide reliable supply solutions
+                        that help vessels operate smoothly across Europe.
+                    </p>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:gap-8 lg:grid-cols-3">
+                {services.map((service, index) => (
+                    <ServiceCard
+                        slug={service.slug}
+                        title={service.title}
+                        shortDescription={service.shortDescription}
+                        image={service.image}
+                        number={index + 1}
+                    />
+                ))}
+            </div>
+        </div>
+    </section>
+    <section class="bg-sky-50 py-10 md:py-16 text-slate-950 mt-4">
+        <div
+            class="mx-auto grid w-full max-w-[1440px] gap-12 px-6
+           md:grid-cols-2 md:gap-16 lg:px-10"
+        >
+            <div>
+                <p
+                    class="mb-4 text-sm font-semibold uppercase tracking-[0.25em]
+               text-sky-900"
+                >
+                    [ Supply & delivery ]
+                </p>
+
+                <h2
+                    class="max-w-xl text-4xl font-medium leading-[1.05]
+               md:text-5xl"
+                >
+                    From request to vessel delivery
+                </h2>
+
+                <p class="mt-6 max-w-lg text-lg leading-8 text-slate-600">
+                    We coordinate sourcing, preparation and delivery to help
+                    ensure the required supplies reach your vessel at the right
+                    port and at the right time.
+                </p>
+            </div>
+
+            <div>
+                <div class="border-b border-slate-300/70 py-5 first:pt-0">
+                    <span class="text-sm tracking-[0.18em] text-sky-900/60">
+                        {" "}
+                        01{" "}
+                    </span>
+                    <p class="mt-2 text-2xl font-medium text-slate-900">
+                        Sourcing
+                    </p>
+                </div>
+
+                <div class="border-b border-slate-300/70 py-5">
+                    <span class="text-sm tracking-[0.18em] text-sky-900/60">
+                        {" "}
+                        02{" "}
+                    </span>
+                    <p class="mt-2 text-2xl font-medium text-slate-900">
+                        Coordination
+                    </p>
+                </div>
+
+                <div class="py-5">
+                    <span class="text-sm tracking-[0.18em] text-sky-900/60">
+                        {" "}
+                        03{" "}
+                    </span>
+                    <p class="mt-2 text-2xl font-medium text-slate-900">
+                        Port delivery
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+</MainLayout>

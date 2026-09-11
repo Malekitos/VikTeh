@@ -1,15 +1,19 @@
 ---
-import MainLayout from "../layouts/MainLayout.astro";
-import HeroBg from "../images/bg-home-1.png";
-import Navigation from "../components/Navigation.astro";
-import AboutBg from "../images/about-bg.png";
-import FeaturedServices from "../components/FeaturedServices.astro";
-import Work from "../components/Work.astro";
-import CtaBg from "../images/cta-bg.png";
+import type { GetStaticPaths } from "astro";
+import MainLayout from "../../layouts/MainLayout.astro";
+import Navigation from "../../components/Navigation.astro";
+import AboutBg from "../../images/about-bg.png";
+import FeaturedServices from "../../components/FeaturedServices.astro";
+import Work from "../../components/Work.astro";
+import CtaBg from "../../images/cta-bg.png";
+import { client } from "../../lib/strapi";
 
-import { client } from "../lib/strapi";
+export const getStaticPaths = (() => {
+    return [{ params: { lang: undefined } }, { params: { lang: "en" } }];
+}) satisfies GetStaticPaths;
 
-const lang = Astro.currentLocale ?? "lv";
+const rawLang = Astro.params.lang;
+const lang = rawLang == "en" ? "en" : "lv";
 
 const { data: homedata } = await client.single("home-page").find({
     locale: lang,
@@ -18,10 +22,11 @@ const { data: homedata } = await client.single("home-page").find({
     },
 });
 
-const STRAPI_BASE = "http://localhost:1337";
+const STRAPI_BASE = import.meta.env.STRAPI_BASE;
+const titles = { lv: "Galvenā", en: "Home" };
 ---
 
-<MainLayout title="Galvenā" activePage="home">
+<MainLayout title={titles[lang]} activePage="home">
     <section
         id="home"
         class="relative min-h-screen overflow-hidden bg-cover bg-center"
@@ -32,47 +37,33 @@ const STRAPI_BASE = "http://localhost:1337";
             <Navigation activePage="home" />
         </div>
 
-        <div
-            class="mx-auto relative flex min-h-[calc(100vh-170px)] w-full max-w-[1440px] items-end justify-center px-6 pb-12 text-center lg:px-10"
-        >
+        <div class="mx-auto relative flex min-h-[calc(100vh-170px)] w-full max-w-[1440px] items-end justify-center px-6 pb-12 text-center lg:px-10">
             <div class="max-w-5xl text-white">
-                <h1
-                    class="text-5xl font-medium leading-[0.95] md:text-7xl lg:text-8xl"
-                >
+                <h1 class="text-5xl font-medium leading-[0.95] md:text-7xl lg:text-8xl">
                     {homedata.heroText}
                 </h1>
 
-                <p class="mt-8 text-base md:text-lg">
-                    {homedata.heroDesc}
-                </p>
+                <p class="mt-8 text-base md:text-lg">{homedata.heroDesc}</p>
             </div>
         </div>
     </section>
     <section class="bg-slate-50 py-16 md:py-20">
         <div class="mx-auto w-full max-w-[1440px] px-6 lg:px-10">
             <!-- TOP -->
-            <div
-                class="grid gap-10 md:grid-cols-2 md:gap-16 lg:gap-20 items-start"
-            >
+            <div class="grid gap-10 md:grid-cols-2 md:gap-16 lg:gap-20 items-start">
                 <!-- Left -->
                 <div>
-                    <p
-                        class="mb-4 text-sm font-semibold uppercase tracking-[0.25em] text-sky-900"
-                    >
+                    <p class="mb-4 text-sm font-semibold uppercase tracking-[0.25em] text-sky-900">
                         [ Who we are ]
                     </p>
 
-                    <h2
-                        class="max-w-xl text-4xl font-medium leading-[1.05] text-slate-950 md:text-5xl lg:text-6xl"
-                    >
+                    <h2 class="max-w-xl text-4xl font-medium leading-[1.05] text-slate-950 md:text-5xl lg:text-6xl">
                         Marine supply that keeps vessels moving
                     </h2>
                 </div>
 
                 <!-- Right -->
-                <div
-                    class="max-w-xl space-y-4 text-xl leading-8 text-slate-600"
-                >
+                <div class="max-w-xl space-y-4 text-xl leading-8 text-slate-600">
                     <p>
                         VikTeh Baltic provides marine equipment, spare parts,
                         and technical supplies for vessels across Europe,
@@ -103,8 +94,7 @@ const STRAPI_BASE = "http://localhost:1337";
                     id="about-image-bg"
                     class="absolute absolute -inset-[1px] bg-cover bg-center will-change-transform"
                     style={`background-image: url(${AboutBg.src})`}
-                >
-                </div>
+                ></div>
 
                 <!-- Затемнение -->
                 <div
@@ -116,8 +106,7 @@ const STRAPI_BASE = "http://localhost:1337";
            md:from-slate-950
            md:via-slate-950/0
            md:to-transparent"
-                >
-                </div>
+                ></div>
 
                 <!-- POINTS -->
                 <div
@@ -151,8 +140,7 @@ const STRAPI_BASE = "http://localhost:1337";
                     </div>
 
                     <!-- desktop divider -->
-                    <div class="hidden h-[5rem] w-px bg-white/70 md:block">
-                    </div>
+                    <div class="hidden h-[5rem] w-px bg-white/70 md:block"></div>
 
                     <!-- 2 -->
                     <div
@@ -179,8 +167,7 @@ const STRAPI_BASE = "http://localhost:1337";
                     </div>
 
                     <!-- desktop divider -->
-                    <div class="hidden h-[5rem] w-px bg-white/70 md:block">
-                    </div>
+                    <div class="hidden h-[5rem] w-px bg-white/70 md:block"></div>
 
                     <!-- 3 -->
                     <div
@@ -243,7 +230,6 @@ const STRAPI_BASE = "http://localhost:1337";
 
         updateAboutZoom();
     </script>
-
     <FeaturedServices />
     <Work />
 
@@ -257,8 +243,7 @@ const STRAPI_BASE = "http://localhost:1337";
                 id="cta-background"
                 class="absolute inset-0 bg-cover bg-center"
                 style={`background-image: url(${CtaBg.src})`}
-            >
-            </div>
+            ></div>
 
             <!-- Overlay -->
             <div
@@ -267,8 +252,7 @@ const STRAPI_BASE = "http://localhost:1337";
              from-slate-950/95
              via-slate-950/70
              to-slate-950/25"
-            >
-            </div>
+            ></div>
 
             <!-- Content -->
             <div
@@ -317,7 +301,6 @@ const STRAPI_BASE = "http://localhost:1337";
                  hover:bg-sky-900 hover:text-white"
                     >
                         Send a request
-
                         <span
                             class="flex h-7 w-7 md:h-8 md:w-8 items-center justify-center
                    rounded-full bg-sky-900 text-white group-hover:bg-white group-hover:text-sky-900"
@@ -333,7 +316,8 @@ const STRAPI_BASE = "http://localhost:1337";
                                     stroke="currentColor"
                                     stroke-width="2"
                                     stroke-linecap="round"
-                                    stroke-linejoin="round"></path>
+                                    stroke-linejoin="round"
+                                ></path>
                             </svg>
                         </span>
                     </a>

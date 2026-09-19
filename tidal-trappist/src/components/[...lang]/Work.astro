@@ -1,26 +1,7 @@
 ---
-const processSteps = [
-    {
-        number: "01",
-        title: "Request",
-        description: "Tell us what your vessel needs.",
-    },
-    {
-        number: "02",
-        title: "Sourcing",
-        description: "We source the required supplies.",
-    },
-    {
-        number: "03",
-        title: "Coordination",
-        description: "We arrange preparation and logistics.",
-    },
-    {
-        number: "04",
-        title: "Delivery",
-        description: "Supplies reach your vessel.",
-    },
-];
+const { data } = Astro.props;
+
+const stepsCount = data.HowWeWorkSteps?.length ?? 0;
 ---
 
 <section id="how-we-work" class="bg-sky-50 py-16 md:py-20">
@@ -35,22 +16,19 @@ const processSteps = [
                     class="mb-4 text-sm font-semibold uppercase
                  tracking-[0.25em] text-sky-900"
                 >
-                    [ How we work ]
+                    {data.Name}
                 </p>
 
                 <h2
                     class="max-w-3xl text-4xl font-medium leading-[1.05]
                  text-slate-950 md:text-5xl lg:text-6xl"
                 >
-                    From request to vessel delivery
+                    {data.Text}
                 </h2>
             </div>
 
             <div class="max-w-xl">
-                <p class="text-xl leading-8 text-slate-600">
-                    We coordinate each step of the supply process to make sure
-                    the right goods reach the right vessel at the right port.
-                </p>
+                <p class="text-xl leading-8 text-slate-600">{data.Desc}</p>
             </div>
         </div>
 
@@ -62,60 +40,73 @@ const processSteps = [
                     <!-- Background line -->
                     <div
                         class="absolute left-0 right-0 top-[11px]
-                   h-px bg-slate-300"
+                           h-px bg-slate-300"
                     ></div>
 
                     <!-- Active line -->
                     <div
                         id="process-line"
                         class="absolute left-0 top-[11px]
-                   h-px w-full origin-left
-                   bg-sky-900"
+                           h-px w-full origin-left
+                           bg-sky-900"
                         style="transform: scaleX(0);"
                     ></div>
 
-                    <div class="relative grid grid-cols-4 gap-8">
-                        {processSteps.map((step) => (
-                            <div class="process-step">
+                    <div class="relative flex justify-between gap-8">
+                        {data.HowWeWorkSteps.map((step, idx) => {
+                            const isFirst = idx === 0;
+                            const isLast = idx === stepsCount - 1;
+
+                            const alignClass = isFirst
+                                ? "items-start text-left"
+                                : isLast
+                                  ? "items-end text-right"
+                                  : "items-center text-center";
+
+                            return (
                                 <div
-                                    class="process-dot relative z-10
-                           h-[23px] w-[23px]
-                           rounded-full border border-slate-300
-                           bg-sky-50
-                           transition-colors duration-300"
+                                    class={`process-step flex flex-col transition-all duration-300 ${alignClass}`}
                                 >
                                     <div
-                                        class="process-dot-inner absolute
-                             left-1/2 top-1/2
-                             h-[7px] w-[7px]
-                             -translate-x-1/2
-                             -translate-y-1/2
-                             rounded-full bg-slate-300
-                             transition-colors duration-300"
-                                    />
-                                </div>
-
-                                <div class="mt-8">
-                                    <span
-                                        class="text-sm font-semibold
-                             tracking-[0.18em] text-sky-900"
+                                        class="process-dot relative z-10
+                                           h-[23px] w-[23px]
+                                           rounded-full border border-slate-300
+                                           bg-sky-50
+                                           transition-colors duration-300"
                                     >
-                                        {step.number}
-                                    </span>
+                                        <div
+                                            class="process-dot-inner absolute
+                                               left-1/2 top-1/2
+                                               h-[7px] w-[7px]
+                                               -translate-x-1/2
+                                               -translate-y-1/2
+                                               rounded-full bg-slate-300
+                                               transition-colors duration-300"
+                                        />
+                                    </div>
 
-                                    <h3 class="mt-4 text-2xl font-medium text-slate-950">
-                                        {step.title}
-                                    </h3>
+                                    <div class="mt-8">
+                                        <span
+                                            class="text-sm font-semibold
+                                               tracking-[0.18em] text-sky-900"
+                                        >
+                                            {step.Step}
+                                        </span>
 
-                                    <p
-                                        class="mt-3 max-w-[260px]
-                             text-base leading-7 text-slate-600"
-                                    >
-                                        {step.description}
-                                    </p>
+                                        <h3 class="mt-4 text-2xl font-medium text-slate-950">
+                                            {step.Text}
+                                        </h3>
+
+                                        <p
+                                            class="mt-3 max-w-[260px]
+                                               text-base leading-7 text-slate-600"
+                                        >
+                                            {step.Desc}
+                                        </p>
+                                    </div>
                                 </div>
-                            </div>
-                        ))}
+                            );
+                        })}
                     </div>
                 </div>
             </div>
@@ -139,7 +130,7 @@ const processSteps = [
                     ></div>
 
                     <div class="space-y-16">
-                        {processSteps.map((step) => (
+                        {data.HowWeWorkSteps.map((step) => (
                             <div class="process-step-mobile relative">
                                 <div
                                     class="process-dot absolute -left-10 top-0 z-10
@@ -163,15 +154,15 @@ const processSteps = [
                                     class="text-sm font-semibold
                            tracking-[0.18em] text-sky-900"
                                 >
-                                    {step.number}
+                                    {step.Step}
                                 </span>
 
                                 <h3 class="mt-3 text-2xl font-medium text-slate-950">
-                                    {step.title}
+                                    {step.Text}
                                 </h3>
 
                                 <p class="mt-2 max-w-sm leading-7 text-slate-600">
-                                    {step.description}
+                                    {step.Desc}
                                 </p>
                             </div>
                         ))}
@@ -187,11 +178,8 @@ const processSteps = [
 
     if (section instanceof HTMLElement) {
         const desktopProcess = section.querySelector("#process-desktop");
-
         const mobileProcess = section.querySelector("#process-mobile");
-
         const desktopLine = section.querySelector("#process-line");
-
         const mobileLine = section.querySelector("#process-line-mobile");
 
         const desktopSteps = Array.from(
@@ -208,34 +196,53 @@ const processSteps = [
             return Math.min(Math.max(value, min), max);
         };
 
-        const updateSteps = (steps, progress) => {
+        // Реальные позиции точек берём из DOM, а не считаем формулой
+        const computeDotPositions = (container, steps) => {
+            if (!(container instanceof HTMLElement)) return [];
+
+            const containerRect = container.getBoundingClientRect();
+
+            return steps.map((step) => {
+                const dot = step.querySelector(".process-dot");
+                if (!(dot instanceof HTMLElement)) return 0;
+
+                const dotRect = dot.getBoundingClientRect();
+                const centerX = dotRect.left + dotRect.width / 2;
+
+                return (centerX - containerRect.left) / containerRect.width;
+            });
+        };
+
+        let desktopPositions = [];
+
+        const recomputePositions = () => {
+            if (desktopProcess instanceof HTMLElement) {
+                desktopPositions = computeDotPositions(
+                    desktopProcess,
+                    desktopSteps,
+                );
+            }
+        };
+
+        const updateSteps = (steps, progress, positions) => {
             const count = steps.length;
 
             steps.forEach((step, index) => {
                 if (!(step instanceof HTMLElement)) return;
 
-                const positions = [0, 0.24, 0.48, 0.72];
-
                 const stepPosition =
                     positions[index] ?? index / Math.max(count - 1, 1);
 
-                const localProgress = clamp(
-                    (progress - stepPosition + 0.12) / 0.12,
-                );
+                // Один и тот же порог для текста и для точки — никакого рассинхрона
+                const reached = progress >= stepPosition - 0.05;
 
-                const opacity = 0.3 + localProgress * 0.7;
-
-                const translateY = 12 * (1 - localProgress);
-
-                step.style.opacity = String(opacity);
-
-                step.style.transform = `translateY(${translateY}px)`;
+                step.style.opacity = reached ? "1" : "0.3";
+                step.style.transform = reached
+                    ? "translateY(0px)"
+                    : "translateY(12px)";
 
                 const dot = step.querySelector(".process-dot");
-
                 const dotInner = step.querySelector(".process-dot-inner");
-
-                const reached = progress >= stepPosition - 0.01;
 
                 if (dot instanceof HTMLElement) {
                     dot.style.borderColor = reached
@@ -252,23 +259,12 @@ const processSteps = [
         };
 
         const getProgress = (element) => {
-            if (!(element instanceof HTMLElement)) {
-                return 0;
-            }
+            if (!(element instanceof HTMLElement)) return 0;
 
             const rect = element.getBoundingClientRect();
-
             const viewportHeight = window.innerHeight;
 
-            /*
-             * Начало:
-             * верх процесса примерно на 72% экрана.
-             *
-             * Конец:
-             * низ процесса примерно на 35% экрана.
-             */
             const start = viewportHeight * 0.72;
-
             const end = viewportHeight * 0.35;
 
             const distance = rect.height + start - end;
@@ -279,9 +275,6 @@ const processSteps = [
         const update = () => {
             ticking = false;
 
-            /*
-             * MOBILE
-             */
             if (
                 mobileProcess instanceof HTMLElement &&
                 window.innerWidth < 768
@@ -292,12 +285,9 @@ const processSteps = [
                     mobileLine.style.transform = `scaleY(${progress})`;
                 }
 
-                updateSteps(mobileSteps, progress);
+                updateSteps(mobileSteps, progress, []);
             }
 
-            /*
-             * DESKTOP
-             */
             if (
                 desktopProcess instanceof HTMLElement &&
                 window.innerWidth >= 768
@@ -308,22 +298,30 @@ const processSteps = [
                     desktopLine.style.transform = `scaleX(${progress})`;
                 }
 
-                updateSteps(desktopSteps, progress);
+                updateSteps(desktopSteps, progress, desktopPositions);
             }
         };
 
         const requestUpdate = () => {
             if (ticking) return;
-
             ticking = true;
-
             requestAnimationFrame(update);
         };
 
         window.addEventListener("scroll", requestUpdate, { passive: true });
 
-        window.addEventListener("resize", requestUpdate);
+        window.addEventListener("resize", () => {
+            recomputePositions();
+            requestUpdate();
+        });
 
+        // Пересчитываем после полной загрузки (шрифты/картинки могут сдвинуть ширины)
+        window.addEventListener("load", () => {
+            recomputePositions();
+            update();
+        });
+
+        recomputePositions();
         update();
     }
 </script>

@@ -1,0 +1,329 @@
+---
+const processSteps = [
+    {
+        number: "01",
+        title: "Request",
+        description: "Tell us what your vessel needs.",
+    },
+    {
+        number: "02",
+        title: "Sourcing",
+        description: "We source the required supplies.",
+    },
+    {
+        number: "03",
+        title: "Coordination",
+        description: "We arrange preparation and logistics.",
+    },
+    {
+        number: "04",
+        title: "Delivery",
+        description: "Supplies reach your vessel.",
+    },
+];
+---
+
+<section id="how-we-work" class="bg-sky-50 py-16 md:py-20">
+    <div class="mx-auto w-full max-w-[1440px] px-6 lg:px-10">
+        <!-- Heading -->
+        <div
+            class="flex flex-col gap-8
+             md:flex-row md:items-end md:justify-between"
+        >
+            <div>
+                <p
+                    class="mb-4 text-sm font-semibold uppercase
+                 tracking-[0.25em] text-sky-900"
+                >
+                    [ How we work ]
+                </p>
+
+                <h2
+                    class="max-w-3xl text-4xl font-medium leading-[1.05]
+                 text-slate-950 md:text-5xl lg:text-6xl"
+                >
+                    From request to vessel delivery
+                </h2>
+            </div>
+
+            <div class="max-w-xl">
+                <p class="text-xl leading-8 text-slate-600">
+                    We coordinate each step of the supply process to make sure
+                    the right goods reach the right vessel at the right port.
+                </p>
+            </div>
+        </div>
+
+        <!-- Process -->
+        <div class="mt-16 md:mt-20">
+            <!-- DESKTOP -->
+            <div class="hidden md:block">
+                <div id="process-desktop" class="relative">
+                    <!-- Background line -->
+                    <div
+                        class="absolute left-0 right-0 top-[11px]
+                   h-px bg-slate-300"
+                    ></div>
+
+                    <!-- Active line -->
+                    <div
+                        id="process-line"
+                        class="absolute left-0 top-[11px]
+                   h-px w-full origin-left
+                   bg-sky-900"
+                        style="transform: scaleX(0);"
+                    ></div>
+
+                    <div class="relative grid grid-cols-4 gap-8">
+                        {processSteps.map((step) => (
+                            <div class="process-step">
+                                <div
+                                    class="process-dot relative z-10
+                           h-[23px] w-[23px]
+                           rounded-full border border-slate-300
+                           bg-sky-50
+                           transition-colors duration-300"
+                                >
+                                    <div
+                                        class="process-dot-inner absolute
+                             left-1/2 top-1/2
+                             h-[7px] w-[7px]
+                             -translate-x-1/2
+                             -translate-y-1/2
+                             rounded-full bg-slate-300
+                             transition-colors duration-300"
+                                    />
+                                </div>
+
+                                <div class="mt-8">
+                                    <span
+                                        class="text-sm font-semibold
+                             tracking-[0.18em] text-sky-900"
+                                    >
+                                        {step.number}
+                                    </span>
+
+                                    <h3 class="mt-4 text-2xl font-medium text-slate-950">
+                                        {step.title}
+                                    </h3>
+
+                                    <p
+                                        class="mt-3 max-w-[260px]
+                             text-base leading-7 text-slate-600"
+                                    >
+                                        {step.description}
+                                    </p>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </div>
+
+            <!-- MOBILE -->
+            <div class="md:hidden">
+                <div id="process-mobile" class="relative pl-10">
+                    <!-- Background line -->
+                    <div
+                        class="absolute bottom-0 left-[11px] top-0
+                   w-px bg-slate-300"
+                    ></div>
+
+                    <!-- Active line -->
+                    <div
+                        id="process-line-mobile"
+                        class="absolute left-[11px] top-0
+                   h-full w-px origin-top
+                   bg-sky-900"
+                        style="transform: scaleY(0);"
+                    ></div>
+
+                    <div class="space-y-16">
+                        {processSteps.map((step) => (
+                            <div class="process-step-mobile relative">
+                                <div
+                                    class="process-dot absolute -left-10 top-0 z-10
+                           h-[23px] w-[23px]
+                           rounded-full border border-slate-300
+                           bg-sky-50
+                           transition-colors duration-300"
+                                >
+                                    <div
+                                        class="process-dot-inner absolute
+                             left-1/2 top-1/2
+                             h-[7px] w-[7px]
+                             -translate-x-1/2
+                             -translate-y-1/2
+                             rounded-full bg-slate-300
+                             transition-colors duration-300"
+                                    />
+                                </div>
+
+                                <span
+                                    class="text-sm font-semibold
+                           tracking-[0.18em] text-sky-900"
+                                >
+                                    {step.number}
+                                </span>
+
+                                <h3 class="mt-3 text-2xl font-medium text-slate-950">
+                                    {step.title}
+                                </h3>
+
+                                <p class="mt-2 max-w-sm leading-7 text-slate-600">
+                                    {step.description}
+                                </p>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    const section = document.querySelector("#how-we-work");
+
+    if (section instanceof HTMLElement) {
+        const desktopProcess = section.querySelector("#process-desktop");
+
+        const mobileProcess = section.querySelector("#process-mobile");
+
+        const desktopLine = section.querySelector("#process-line");
+
+        const mobileLine = section.querySelector("#process-line-mobile");
+
+        const desktopSteps = Array.from(
+            section.querySelectorAll(".process-step"),
+        );
+
+        const mobileSteps = Array.from(
+            section.querySelectorAll(".process-step-mobile"),
+        );
+
+        let ticking = false;
+
+        const clamp = (value, min = 0, max = 1) => {
+            return Math.min(Math.max(value, min), max);
+        };
+
+        const updateSteps = (steps, progress) => {
+            const count = steps.length;
+
+            steps.forEach((step, index) => {
+                if (!(step instanceof HTMLElement)) return;
+
+                const positions = [0, 0.24, 0.48, 0.72];
+
+                const stepPosition =
+                    positions[index] ?? index / Math.max(count - 1, 1);
+
+                const localProgress = clamp(
+                    (progress - stepPosition + 0.12) / 0.12,
+                );
+
+                const opacity = 0.3 + localProgress * 0.7;
+
+                const translateY = 12 * (1 - localProgress);
+
+                step.style.opacity = String(opacity);
+
+                step.style.transform = `translateY(${translateY}px)`;
+
+                const dot = step.querySelector(".process-dot");
+
+                const dotInner = step.querySelector(".process-dot-inner");
+
+                const reached = progress >= stepPosition - 0.01;
+
+                if (dot instanceof HTMLElement) {
+                    dot.style.borderColor = reached
+                        ? "rgb(12 74 110)"
+                        : "rgb(203 213 225)";
+                }
+
+                if (dotInner instanceof HTMLElement) {
+                    dotInner.style.backgroundColor = reached
+                        ? "rgb(12 74 110)"
+                        : "rgb(203 213 225)";
+                }
+            });
+        };
+
+        const getProgress = (element) => {
+            if (!(element instanceof HTMLElement)) {
+                return 0;
+            }
+
+            const rect = element.getBoundingClientRect();
+
+            const viewportHeight = window.innerHeight;
+
+            /*
+             * Начало:
+             * верх процесса примерно на 72% экрана.
+             *
+             * Конец:
+             * низ процесса примерно на 35% экрана.
+             */
+            const start = viewportHeight * 0.72;
+
+            const end = viewportHeight * 0.35;
+
+            const distance = rect.height + start - end;
+
+            return clamp((start - rect.top) / distance);
+        };
+
+        const update = () => {
+            ticking = false;
+
+            /*
+             * MOBILE
+             */
+            if (
+                mobileProcess instanceof HTMLElement &&
+                window.innerWidth < 768
+            ) {
+                const progress = getProgress(mobileProcess);
+
+                if (mobileLine instanceof HTMLElement) {
+                    mobileLine.style.transform = `scaleY(${progress})`;
+                }
+
+                updateSteps(mobileSteps, progress);
+            }
+
+            /*
+             * DESKTOP
+             */
+            if (
+                desktopProcess instanceof HTMLElement &&
+                window.innerWidth >= 768
+            ) {
+                const progress = getProgress(desktopProcess);
+
+                if (desktopLine instanceof HTMLElement) {
+                    desktopLine.style.transform = `scaleX(${progress})`;
+                }
+
+                updateSteps(desktopSteps, progress);
+            }
+        };
+
+        const requestUpdate = () => {
+            if (ticking) return;
+
+            ticking = true;
+
+            requestAnimationFrame(update);
+        };
+
+        window.addEventListener("scroll", requestUpdate, { passive: true });
+
+        window.addEventListener("resize", requestUpdate);
+
+        update();
+    }
+</script>

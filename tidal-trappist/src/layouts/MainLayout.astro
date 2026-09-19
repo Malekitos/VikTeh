@@ -1,8 +1,7 @@
 ---
 import "../styles/global.css";
-import Navigation from "../components/Navigation.astro";
 import Footer from "../components/Footer.astro";
-import ContactModal from "../components/ContactModal.astro";
+import ContactModal from "../components/[...lang]/ContactModal.astro";
 
 // Принимаем заголовок страницы как пропс
 const { title = "Page", activePage = "home" } = Astro.props;

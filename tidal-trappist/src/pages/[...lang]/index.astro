@@ -1,10 +1,9 @@
 ---
 import type { GetStaticPaths } from "astro";
 import MainLayout from "../../layouts/MainLayout.astro";
-import Navigation from "../../components/Navigation.astro";
-import AboutBg from "../../images/about-bg.png";
-import FeaturedServices from "../../components/FeaturedServices.astro";
-import Work from "../../components/Work.astro";
+import Navigation from "../../components/[...lang]/Navigation.astro";
+import FeaturedServices from "../../components/[...lang]/FeaturedServices.astro";
+import Work from "../../components/[...lang]/Work.astro";
 import CtaBg from "../../images/cta-bg.png";
 import { client } from "../../lib/strapi";
 
@@ -18,8 +17,12 @@ const lang = rawLang == "en" ? "en" : "lv";
 const { data: homedata } = await client.single("home-page").find({
     locale: lang,
     populate: {
-        heroImg: true,
-        WhoWeAreImg: true,
+        Hero_Section: {
+            populate: "*",
+        },
+        WhoWeAre_Section: {
+            populate: "*",
+        },
     },
 });
 
@@ -31,7 +34,7 @@ const titles = { lv: "Galvenā", en: "Home" };
     <section
         id="home"
         class="relative min-h-screen overflow-hidden bg-cover bg-center"
-        style={`background-image: url('${STRAPI_BASE}${homedata.heroImg.url}')`}
+        style={`background-image: url('${STRAPI_BASE}${homedata.Hero_Section.heroImg.url}')`}
     >
         <div class="absolute inset-0 bg-black/5"></div>
         <div class="mx-auto relative w-full px-6 py-6 lg:px-10">
@@ -41,10 +44,12 @@ const titles = { lv: "Galvenā", en: "Home" };
         <div class="mx-auto relative flex min-h-[calc(100vh-170px)] w-full max-w-[1440px] items-end justify-center px-6 pb-12 text-center lg:px-10">
             <div class="max-w-5xl text-white">
                 <h1 class="text-5xl font-medium leading-[0.95] md:text-7xl lg:text-8xl">
-                    {homedata.heroText}
+                    {homedata.Hero_Section.heroText}
                 </h1>
 
-                <p class="mt-8 text-base md:text-lg">{homedata.heroDesc}</p>
+                <p class="mt-8 text-base md:text-lg">
+                    {homedata.Hero_Section.heroDesc}
+                </p>
             </div>
         </div>
     </section>
@@ -55,17 +60,17 @@ const titles = { lv: "Galvenā", en: "Home" };
                 <!-- Left -->
                 <div>
                     <p class="mb-4 text-sm font-semibold uppercase tracking-[0.25em] text-sky-900">
-                        {homedata.WhoWeAre}
+                        {homedata.WhoWeAre_Section.Name}
                     </p>
 
                     <h2 class="max-w-xl text-4xl font-medium leading-[1.05] text-slate-950 md:text-5xl lg:text-6xl">
-                        {homedata.WhoWeAreText}
+                        {homedata.WhoWeAre_Section.Text}
                     </h2>
                 </div>
 
                 <!-- Right -->
                 <div class="max-w-xl space-y-4 text-xl leading-8 text-slate-600">
-                    {homedata.WhoWeAreDesc}
+                    {homedata.WhoWeAre_Section.Desc}
                 </div>
             </div>
             <!-- IMAGE -->
@@ -81,7 +86,7 @@ const titles = { lv: "Galvenā", en: "Home" };
                 <div
                     id="about-image-bg"
                     class="absolute absolute -inset-[1px] bg-cover bg-center will-change-transform"
-                    style={`background-image: url('${STRAPI_BASE}${homedata.WhoWeAreImg.url}')`}
+                    style={`background-image: url('${STRAPI_BASE}${homedata.WhoWeAre_Section.img.url}')`}
                 ></div>
 
                 <!-- Затемнение -->
@@ -103,83 +108,26 @@ const titles = { lv: "Galvenā", en: "Home" };
            md:bottom-8 md:flex-row md:items-center
            md:justify-center md:gap-9 md:px-0 md:pb-0"
                 >
-                    <!-- 1 -->
-                    <div
-                        class="relative border-b border-white/25 py-5
-             md:border-0 md:px-8 md:py-0 md:text-center"
-                    >
-                        <span
-                            class="mb-2 block text-xs font-semibold tracking-[0.18em]
-               text-white/55 md:hidden"
-                        >
-                            01
-                        </span>
+                    <!-- IMG TEXT -->
 
-                        <p class="text-2xl font-medium md:text-4xl lg:text-5xl">
-                            {homedata.WhoWeAreImgText1}
-                        </p>
+                    {homedata.WhoWeAre_Section.imgText.map((item, i) => (
+                        <>
+                            <div class="relative border-b border-white/25 py-5 md:border-0 md:px-8 md:py-0 md:text-center">
+                                <p class="text-2xl font-medium md:text-4xl lg:text-5xl">
+                                    {item.name}
+                                </p>
 
-                        <p
-                            class="mt-2 text-xs uppercase tracking-[0.16em] text-white/70
-                md:text-sm"
-                        >
-                            {homedata.WhoWeAreImgDesc1}
-                        </p>
-                    </div>
-
-                    <!-- desktop divider -->
-                    <div class="hidden h-[5rem] w-px bg-white/70 md:block"></div>
-
-                    <!-- 2 -->
-                    <div
-                        class="relative border-b border-white/25 py-5
-             md:border-0 md:px-8 md:py-0 md:text-center"
-                    >
-                        <span
-                            class="mb-2 block text-xs font-semibold tracking-[0.18em]
-               text-white/55 md:hidden"
-                        >
-                            02
-                        </span>
-
-                        <p class="text-2xl font-medium md:text-4xl lg:text-5xl">
-                            {homedata.WhoWeAreImgText2}
-                        </p>
-
-                        <p
-                            class="mt-2 text-xs uppercase tracking-[0.16em] text-white/70
-                md:text-sm"
-                        >
-                            {homedata.WhoWeAreImgDesc2}
-                        </p>
-                    </div>
-
-                    <!-- desktop divider -->
-                    <div class="hidden h-[5rem] w-px bg-white/70 md:block"></div>
-
-                    <!-- 3 -->
-                    <div
-                        class="relative py-5
-             md:px-8 md:py-0 md:text-center"
-                    >
-                        <span
-                            class="mb-2 block text-xs font-semibold tracking-[0.18em]
-               text-white/55 md:hidden"
-                        >
-                            03
-                        </span>
-
-                        <p class="text-2xl font-medium md:text-4xl lg:text-5xl">
-                            {homedata.WhoWeAreImgText3}
-                        </p>
-
-                        <p
-                            class="mt-2 text-xs uppercase tracking-[0.16em] text-white/70
-                md:text-sm"
-                        >
-                            {homedata.WhoWeAreImgDesc3}
-                        </p>
-                    </div>
+                                <p class="mt-2 text-xs uppercase tracking-[0.16em] text-white/70 md:text-sm">
+                                    {item.desc}
+                                </p>
+                            </div>
+                            {i <
+                                homedata.WhoWeAre_Section.imgText.length -
+                                    1 && (
+                                <div class="hidden h-[5rem] w-px bg-white/70 md:block"></div>
+                            )}
+                        </>
+                    ))}
                 </div>
             </div>
         </div>

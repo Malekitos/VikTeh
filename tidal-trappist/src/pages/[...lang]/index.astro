@@ -26,6 +26,9 @@ const { data: homedata } = await client.single("home-page").find({
         HowWeWork_Section: {
             populate: "*",
         },
+        GetInTouch_Section: {
+            populate: "*",
+        },
     },
 });
 
@@ -205,7 +208,7 @@ const titles = { lv: "Galvenā", en: "Home" };
                     class="text-sm font-semibold uppercase
                tracking-[0.25em] text-white/70"
                 >
-                    [ Get in touch ]
+                    {homedata.GetInTouch_Section.Name}
                 </p>
 
                 <div
@@ -219,15 +222,14 @@ const titles = { lv: "Galvenā", en: "Home" };
                    md:text-5xl
                    lg:text-6xl"
                         >
-                            Need supplies for your next port?
+                            {homedata.GetInTouch_Section.Text}
                         </h2>
 
                         <p
                             class="mt-5 max-w-2xl text-lg leading-8
                    text-white/70"
                         >
-                            Tell us what your vessel needs and we'll help
-                            coordinate the supply and delivery.
+                            {homedata.GetInTouch_Section.Desc}
                         </p>
                     </div>
 
@@ -240,7 +242,7 @@ const titles = { lv: "Galvenā", en: "Home" };
                  transition-colors duration-300
                  hover:bg-sky-900 hover:text-white"
                     >
-                        Send a request
+                        {homedata.GetInTouch_Section.Button}
                         <span
                             class="flex h-7 w-7 md:h-8 md:w-8 items-center justify-center
                    rounded-full bg-sky-900 text-white group-hover:bg-white group-hover:text-sky-900"

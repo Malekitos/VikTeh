@@ -1,10 +1,24 @@
 ---
 import "../styles/global.css";
-import Footer from "../components/Footer.astro";
+import Footer from "../components/[...lang]/Footer.astro";
 import ContactModal from "../components/[...lang]/ContactModal.astro";
+import type { GetStaticPaths } from "astro";
 
-// Принимаем заголовок страницы как пропс
 const { title = "Page", activePage = "home" } = Astro.props;
+
+import { client } from "../lib/strapi";
+
+export const getStaticPaths = (() => {
+    return [{ params: { lang: undefined } }, { params: { lang: "en" } }];
+}) satisfies GetStaticPaths;
+
+const rawLang = Astro.params.lang;
+const lang = rawLang == "en" ? "en" : "lv";
+
+const { data: footerdata } = await client.single("footer").find({
+    locale: lang,
+    populate: "*",
+});
 ---
 
 <html lang="lv">
@@ -23,7 +37,7 @@ const { title = "Page", activePage = "home" } = Astro.props;
         <main>
             <slot />
         </main>
-        <Footer />
+        <Footer data={footerdata} />
         <ContactModal />
     </body>
 </html>

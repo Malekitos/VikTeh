@@ -1,0 +1,148 @@
+---
+import Logo from "../images/Logo.svg";
+import FooterLogo from "../../components/icons/FooterLogo.astro";
+import Arrow from "../../images/arrow.png";
+
+const languages = ["lv", "en"] as const;
+
+// текущий язык из параметра страницы
+const rawLang = Astro.params.lang;
+const lang = rawLang === "en" ? "en" : "lv";
+
+// путь без языкового префикса
+const rawPath = Astro.url.pathname.replace(/^\/(lv|en)/, "") || "/";
+
+function pathForLocale(locale: string) {
+    if (locale === "lv") return rawPath;
+    return `/en${rawPath === "/" ? "" : rawPath}`;
+}
+
+// словарь для статичных UI-текстов
+const dict = {
+    lv: {
+        home: "Sākums",
+        services: "Pakalpojumi",
+        contacts: "Kontakti",
+        contactUs: "Sazināties",
+        Button: "Nosūtīt pieprasījumu",
+        Policy: "VikTeh Baltic. Visas tiesības aizsargātas.",
+        Links: "Ātrās saites",
+    },
+    en: {
+        home: "Home",
+        services: "Services",
+        contacts: "Contacts",
+        contactUs: "Contact us",
+        Button: "Send a message",
+        Policy: "VikTeh Baltic. All rights reserved.",
+        Links: "Quick Links",
+    },
+};
+const t = dict[lang];
+
+const year = new Date().getFullYear();
+
+const { data } = Astro.props;
+---
+
+<footer class="bg-slate-950 text-white mt-0">
+    <div class="mx-auto max-w-[1440px] px-6 pt-10 pb-9 lg:px-10">
+        <div class="flex md:justify-between md:items-start items-center gap-8 flex-col justify-center md:flex-row">
+            <div class="max-w-[350px] flex flex-col items-center md:items-start">
+                <div class="flex flex-col gap-2 items-center text-center md:items-start md:text-left">
+                    <a href="#home" class="flex items-center gap-2">
+                        <FooterLogo />
+                        <h1 class="text-2xl font-bold text-white">
+                            VikTeh Baltic
+                        </h1>
+                    </a>
+                    <p class="text-base text-slate-300">{data.Desc}</p>
+                </div>
+
+                <img
+                    src={Arrow.src}
+                    alt="Arrow"
+                    class="mt-2 w-[180px] image-cover transition hover:translate-x-1"
+                />
+            </div>
+
+            <div>
+                <h2 class="text-xl font-semibold text-center md:text-left">
+                    {t.Links}
+                </h2>
+                <ul class="mt-3 md:mt-5 flex flex-col gap-2 text-center md:text-left">
+                    <li>
+                        <a
+                            href="/"
+                            class="text-slate-200 hover:text-white transition"
+                        >
+                            {t.home}
+                        </a>
+                    </li>
+                    <li>
+                        <a
+                            href="/services"
+                            class="text-slate-200 hover:text-white transition"
+                        >
+                            {t.services}
+                        </a>
+                    </li>
+                    <li>
+                        <a
+                            href="/contacts"
+                            class="text-slate-200hover:text-white transition"
+                        >
+                            {t.contacts}
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            <div>
+                <h2 class="text-xl font-semibold text-center md:text-left">
+                    {t.contacts}
+                </h2>
+                <ul class="mt-3 md:mt-5 flex flex-col gap-2 text-center md:text-left">
+                    <li>
+                        <a
+                            href={`tel:+371${data.Phone}`}
+                            class="mt-0 block text-slate-200 hover:text-white transition"
+                        >
+                            +371 {data.Phone}
+                        </a>
+                    </li>
+                    <li>
+                        <a
+                            href={`mailto:${data.Email}`}
+                            class="mt-0 block text-slate-200 hover:text-white transition"
+                        >
+                            {data.Email}
+                        </a>
+                    </li>
+                    <li>
+                        <p class="mt-0 text-slate-300">{data.Adress}</p>
+                    </li>
+                </ul>
+            </div>
+            <div>
+                <h2 class="text-xl font-semibold text-center md:text-left">
+                    {t.contactUs}
+                </h2>
+                <div class="flex flex-col mt-3 md:mt-5 gap-2 max-w-[280px] items-center md:items-start text-center md:text-left">
+                    <p class="text-slate-300">{data.Message}</p>
+                    <button
+                        data-open-contact-modal
+                        type="button"
+                        class="mt-2 rounded-xl bg-sky-900 px-4 py-2 text-base cursor-pointer font-semibold text-white transition hover:bg-sky-800"
+                    >
+                        {t.Button}
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="h-px mt-5 w-full bg-gradient-to-r from-transparent via-slate-400/40 to-transparent"></div>
+        <p class="mt-10 text-center text-sm text-slate-400">
+            &copy; {year} {t.Policy}
+        </p>
+    </div>
+</footer>

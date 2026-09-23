@@ -68,20 +68,18 @@ const stepsCount = data.HowWeWorkSteps?.length ?? 0;
                                     class={`process-step flex flex-col transition-all duration-300 ${alignClass}`}
                                 >
                                     <div
-                                        class="process-dot relative z-10
-                                           h-[23px] w-[23px]
-                                           rounded-full border border-slate-300
-                                           bg-sky-50
-                                           transition-colors duration-300"
+                                        class="process-dot relative z-9
+                                               h-5.75 w-5.75
+                                               flex items-center justify-center
+                                               rounded-full border border-slate-300
+                                               bg-sky-50
+                                               transition-colors duration-300"
                                     >
                                         <div
-                                            class="process-dot-inner absolute
-                                               left-1/2 top-1/2
-                                               h-[7px] w-[7px]
-                                               -translate-x-1/2
-                                               -translate-y-1/2
-                                               rounded-full bg-slate-300
-                                               transition-colors duration-300"
+                                            class="process-dot-inner
+                                                   h-[7px] w-[7px]
+                                                   rounded-full bg-slate-300
+                                                   transition-colors duration-300"
                                         />
                                     </div>
 
@@ -90,7 +88,7 @@ const stepsCount = data.HowWeWorkSteps?.length ?? 0;
                                             class="text-sm font-semibold
                                                tracking-[0.18em] text-sky-900"
                                         >
-                                            {step.Step}
+                                            0{idx + 1}
                                         </span>
 
                                         <h3 class="mt-4 text-2xl font-medium text-slate-950">
@@ -234,7 +232,7 @@ const stepsCount = data.HowWeWorkSteps?.length ?? 0;
                     positions[index] ?? index / Math.max(count - 1, 1);
 
                 // Один и тот же порог для текста и для точки — никакого рассинхрона
-                const reached = progress >= stepPosition - 0.05;
+                const reached = progress >= stepPosition - 0.04;
 
                 step.style.opacity = reached ? "1" : "0.3";
                 step.style.transform = reached
@@ -264,8 +262,8 @@ const stepsCount = data.HowWeWorkSteps?.length ?? 0;
             const rect = element.getBoundingClientRect();
             const viewportHeight = window.innerHeight;
 
-            const start = viewportHeight * 0.72;
-            const end = viewportHeight * 0.35;
+            const start = viewportHeight * 0.7;
+            const end = viewportHeight * 0.5;
 
             const distance = rect.height + start - end;
 

@@ -29,6 +29,16 @@ const { data: homedata } = await client.single("home-page").find({
         GetInTouch_Section: {
             populate: "*",
         },
+        Services_Section: {
+            populate: {
+                Services: {
+                    populate: "*",
+                },
+                MainService: {
+                    populate: "*",
+                },
+            },
+        },
     },
 });
 
@@ -172,8 +182,8 @@ const titles = { lv: "Galvenā", en: "Home" };
 
         updateAboutZoom();
     </script>
-    <FeaturedServices />
-
+    <!-- !DSA -->
+    <FeaturedServices data={homedata.Services_Section} />
     <Work data={homedata.HowWeWork_Section} />
 
     <section id="cta" class="bg-sky-50 px-6 pb-16 lg:px-10 pt-6">

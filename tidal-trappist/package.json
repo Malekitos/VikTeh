@@ -17,6 +17,7 @@
     "@strapi/client": "^1.6.2",
     "@tailwindcss/vite": "^4.3.3",
     "@types/react-dom": "^19.3.0",
+    "aos": "^2.3.4",
     "astro": "^7.3.3",
     "blocks-html-renderer": "^1.0.7",
     "flyonui": "^2.4.1",

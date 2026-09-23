@@ -8,11 +8,11 @@ import CtaBg from "../../images/cta-bg.png";
 import { client } from "../../lib/strapi";
 
 export const getStaticPaths = (() => {
-    return [{ params: { lang: undefined } }, { params: { lang: "en" } }];
+    return [{ params: { lang: "lv" } }, { params: { lang: "en" } }];
 }) satisfies GetStaticPaths;
 
-const rawLang = Astro.params.lang;
-const lang = rawLang == "en" ? "en" : "lv";
+const rawLang = Astro.params.lang; // "lv" или "en", строго одно из двух
+const lang = rawLang; // можно даже не нужен тернарник, просто = rawLang
 
 const { data: homedata } = await client.single("home-page").find({
     locale: lang,

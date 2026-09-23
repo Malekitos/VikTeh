@@ -1,12 +1,18 @@
 ---
 import MainLayout from "../../layouts/MainLayout.astro";
-import Navigation from "../../components/Navigation.astro";
-import ContactBg from "../images/bg-contacts.png";
+import Navigation from "../../components/[...lang]/Navigation.astro";
+import ContactBg from "../../images/bg-contacts.png";
 import PhoneIcon from "../../components/icons/PhoneIcon.astro";
 import LocationIcon from "../../components/icons/LocationIcon.astro";
 import ClockIcon from "../../components/icons/ClockIcon.astro";
 import EmailIcon from "../../components/icons/EmailIcon.astro";
-import ContactModal from "../../components/ContactModal.astro";
+
+export const getStaticPaths = (() => {
+    return [{ params: { lang: "lv" } }, { params: { lang: "en" } }];
+}) satisfies GetStaticPaths;
+
+const rawLang = Astro.params.lang; // "lv" или "en", строго одно из двух
+const lang = rawLang; // можно даже не нужен тернарник, просто = rawLang
 ---
 
 <MainLayout title="Contacts" activePage="contacts">

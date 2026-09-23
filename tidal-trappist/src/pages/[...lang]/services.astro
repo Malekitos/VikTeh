@@ -1,13 +1,21 @@
 ---
 import MainLayout from "../../layouts/MainLayout.astro";
-import HeroBg from "../images/bg-services-1.png";
-import Navigation from "../../components/Navigation.astro";
-import ServiceCard from "../../components/ServiceCard.astro";
+import HeroBg from "../../images/bg-services-1.png";
+import Navigation from "../../components/[...lang]/Navigation.astro";
+import ServiceCard from "../../components/[...lang]/ServiceCard.astro";
 
-import { services } from "../../data/services.js";
+export const getStaticPaths = (() => {
+    return [{ params: { lang: "lv" } }, { params: { lang: "en" } }];
+}) satisfies GetStaticPaths;
+
+const rawLang = Astro.params.lang; // "lv" или "en", строго одно из двух
+const lang = rawLang; // можно даже не нужен тернарник, просто = rawLang
+
+const STRAPI_BASE = import.meta.env.STRAPI_BASE;
+const titles = { lv: "Pakalpojumi", en: "Services" };
 ---
 
-<MainLayout title="Pakalpojumi" activePage="services">
+<MainLayout title={titles[lang]} activePage="services">
     <section
         id="home"
         class="relative flex min-h-[360px] flex-col overflow-hidden bg-cover bg-center md:min-h-[390px] lg:min-h-[400px]"
@@ -58,7 +66,7 @@ import { services } from "../../data/services.js";
                     </p>
                 </div>
             </div>
-            <div class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:gap-8 lg:grid-cols-3">
+            <!-- <div class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:gap-8 lg:grid-cols-3">
                 {services.map((service, index) => (
                     <ServiceCard
                         slug={service.slug}
@@ -68,10 +76,10 @@ import { services } from "../../data/services.js";
                         number={index + 1}
                     />
                 ))}
-            </div>
+            </div> -->
         </div>
     </section>
-    <section class="bg-sky-50 py-10 md:py-16 text-slate-950 mt-4">
+    <!-- <section class="bg-sky-50 py-10 md:py-16 text-slate-950 mt-4">
         <div
             class="mx-auto grid w-full max-w-[1440px] gap-12 px-6
            md:grid-cols-2 md:gap-16 lg:px-10"
@@ -130,5 +138,5 @@ import { services } from "../../data/services.js";
                 </div>
             </div>
         </div>
-    </section>
+    </section> -->
 </MainLayout>

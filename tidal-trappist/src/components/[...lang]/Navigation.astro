@@ -25,12 +25,10 @@ const languages = ["lv", "en"] as const;
 const rawLang = Astro.params.lang;
 const lang = rawLang === "en" ? "en" : "lv";
 
-// путь без языкового префикса
 const rawPath = Astro.url.pathname.replace(/^\/(lv|en)/, "") || "/";
 
 function pathForLocale(locale: string) {
-    if (locale === "lv") return rawPath;
-    return `/en${rawPath === "/" ? "" : rawPath}`;
+    return `/${locale}${rawPath === "/" ? "" : rawPath}`;
 }
 
 // словарь для статичных UI-текстов
@@ -287,4 +285,122 @@ const t = dict[lang];
     btnOpen?.addEventListener("click", openMenu);
     btnClose?.addEventListener("click", closeMenu);
     overlay?.addEventListener("click", closeMenu);
+    const mobileNavLinks = menu?.querySelectorAll<HTMLAnchorElement>(
+        'nav[aria-label="Mobile navigation"] a',
+    );
+
+    mobileNavLinks?.forEach((link) => {
+        link.addEventListener("click", (event) => {
+            event.preventDefault();
+
+            const href = link.href;
+
+            closeMenu();
+
+            setTimeout(() => {
+                window.location.href = href;
+            }, 200);
+        });
+    });
+
+    const navigation = document.querySelector<HTMLElement>("#site-navigation");
+    const placeholder = document.querySelector<HTMLElement>(
+        "#navigation-placeholder",
+    );
+
+    let startLeft = 0;
+    let startTop = 0;
+    let startWidth = 0;
+
+    const morphDistance = 40;
+
+    function measureNavigation() {
+        if (!navigation || !placeholder) return;
+        const rect = placeholder.getBoundingClientRect();
+
+        startLeft = rect.left;
+        startWidth = rect.width;
+
+        startTop = rect.top + window.scrollY;
+        updateNavigation();
+    }
+
+    function clamp(value: number) {
+        return Math.min(Math.max(value, 0), 1);
+    }
+
+    function lerp(start: number, end: number, progress: number) {
+        return start + (end - start) * progress;
+    }
+
+    let ticking = false;
+
+    function updateNavigation() {
+        if (!navigation) return;
+
+        const scroll = window.scrollY;
+
+        const progress = clamp(scroll / morphDistance);
+        const eased = Math.pow(progress, 5);
+        const naturalTop = startTop - scroll;
+        const top = lerp(naturalTop, 0, eased);
+        const left = lerp(startLeft, 0, eased);
+        const width = lerp(startWidth, window.innerWidth, eased);
+        const radius = lerp(12, 0, eased);
+
+        navigation.style.top = `${top}px`;
+        navigation.style.left = `${left}px`;
+        navigation.style.width = `${width}px`;
+        navigation.style.borderRadius = `${radius}px`;
+
+        if (progress > 0.25) {
+            navigation.classList.remove("shadow-sm");
+            navigation.classList.add("shadow-lg");
+        } else {
+            navigation.classList.remove("shadow-lg");
+            navigation.classList.add("shadow-sm");
+        }
+
+        ticking = false;
+    }
+
+    function requestNavigationUpdate() {
+        if (ticking) return;
+
+        ticking = true;
+
+        requestAnimationFrame(updateNavigation);
+    }
+
+    function initNavigation() {
+        requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+                measureNavigation();
+            });
+        });
+    }
+
+    initNavigation();
+
+    window.addEventListener("scroll", requestNavigationUpdate, {
+        passive: true,
+    });
+
+    window.addEventListener("resize", measureNavigation);
+
+    window.addEventListener("load", measureNavigation);
+
+    if (placeholder) {
+        const resizeObserver = new ResizeObserver(() => {
+            measureNavigation();
+        });
+
+        resizeObserver.observe(placeholder);
+    }
+
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+            closeMenu();
+        }
+    });
 </script>

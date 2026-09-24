@@ -3,6 +3,7 @@ import MainLayout from "../../layouts/MainLayout.astro";
 import HeroBg from "../../images/bg-services-1.png";
 import Navigation from "../../components/[...lang]/Navigation.astro";
 import ServiceCard from "../../components/[...lang]/ServiceCard.astro";
+import type { GetStaticPaths } from "astro";
 
 export const getStaticPaths = (() => {
     return [{ params: { lang: "lv" } }, { params: { lang: "en" } }];
@@ -10,16 +11,33 @@ export const getStaticPaths = (() => {
 
 const rawLang = Astro.params.lang; // "lv" или "en", строго одно из двух
 const lang = rawLang; // можно даже не нужен тернарник, просто = rawLang
+import { client } from "../../lib/strapi";
 
 const STRAPI_BASE = import.meta.env.STRAPI_BASE;
 const titles = { lv: "Pakalpojumi", en: "Services" };
+
+const { data: servicedata } = await client.single("service-page").find({
+    locale: lang,
+    populate: {
+        Hero_Section: {
+            populate: "*",
+        },
+        OurServices_Section: {
+            populate: "*",
+        },
+    },
+});
+
+const { data: services } = await client.collection("services").find({
+    populate: "*",
+});
 ---
 
 <MainLayout title={titles[lang]} activePage="services">
     <section
         id="home"
         class="relative flex min-h-[360px] flex-col overflow-hidden bg-cover bg-center md:min-h-[390px] lg:min-h-[400px]"
-        style={`background-image: url(${HeroBg.src})`}
+        style={`background-image: url('${STRAPI_BASE}${servicedata.Hero_Section.heroImg.url}')`}
     >
         <!-- Overlay -->
         <div class="absolute inset-0 bg-black/45"></div>
@@ -33,12 +51,11 @@ const titles = { lv: "Pakalpojumi", en: "Services" };
         <div class="relative z-3 mx-auto flex w-full max-w-[1440px] flex-1 items-center justify-center px-6 pb-10 text-center lg:px-10">
             <div class="mx-auto max-w-3xl text-center text-white">
                 <h1 class="text-4xl font-medium leading-tight md:text-5xl lg:text-6xl">
-                    Ship Supply & Services
+                    {servicedata.Hero_Section.heroText}
                 </h1>
 
                 <p class="mx-auto mt-5 max-w-2xl text-base md:text-lg">
-                    Meet our ship supply services and delivery solutions across
-                    Europe.
+                    {servicedata.Hero_Section.heroDesc}
                 </p>
             </div>
         </div>
@@ -49,34 +66,30 @@ const titles = { lv: "Pakalpojumi", en: "Services" };
                 <!-- Left -->
                 <div>
                     <p class="mb-3 text-sm font-semibold uppercase tracking-[0.25em] text-sky-900">
-                        [ Our services ]
+                        {servicedata.OurServices_Section.Name}
                     </p>
 
                     <h2 class="max-w-xl text-4xl font-medium leading-[1.05] text-slate-950 md:text-5xl lg:text-6xl">
-                        All your vessel needs
+                        {servicedata.OurServices_Section.Text}
                     </h2>
                 </div>
 
                 <!-- Right -->
                 <div class="max-w-xl space-y-3 text-xl leading-8 text-slate-600">
-                    <p>
-                        From technical equipment and spare parts to provisions
-                        and port delivery, we provide reliable supply solutions
-                        that help vessels operate smoothly across Europe.
-                    </p>
+                    <p>{servicedata.OurServices_Section.Desc}</p>
                 </div>
             </div>
-            <!-- <div class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:gap-8 lg:grid-cols-3">
+            <div class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:gap-8 lg:grid-cols-3">
                 {services.map((service, index) => (
                     <ServiceCard
-                        slug={service.slug}
-                        title={service.title}
-                        shortDescription={service.shortDescription}
-                        image={service.image}
+                        slug={service.Slug}
+                        title={service.Name}
+                        shortDescription={service.Text}
+                        image={`${STRAPI_BASE}${service.Logo.url}`}
                         number={index + 1}
                     />
                 ))}
-            </div> -->
+            </div>
         </div>
     </section>
     <!-- <section class="bg-sky-50 py-10 md:py-16 text-slate-950 mt-4">

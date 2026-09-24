@@ -1,6 +1,5 @@
 ---
 import MainLayout from "../../layouts/MainLayout.astro";
-import HeroBg from "../../images/bg-services-1.png";
 import Navigation from "../../components/[...lang]/Navigation.astro";
 import ServiceCard from "../../components/[...lang]/ServiceCard.astro";
 import type { GetStaticPaths } from "astro";
@@ -29,6 +28,7 @@ const { data: servicedata } = await client.single("service-page").find({
 });
 
 const { data: services } = await client.collection("services").find({
+    locale: lang,
     populate: "*",
 });
 ---

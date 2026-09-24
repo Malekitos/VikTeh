@@ -1,45 +1,89 @@
 ---
 import MainLayout from "../../../layouts/MainLayout.astro";
-import Navigation from "../../../components/Navigation.astro";
-import { services } from "../../../data/services.js";
-import ServiceGallery from "../../../components/ServiceGallery.astro";
+import Navigation from "../../../components/[...lang]/Navigation.astro";
+import ServiceGallery from "../../../components/[...lang]/ServiceGallery.astro";
 import Back from "../../../components/icons/Back.astro";
-import Waves from "../../images/nav-bg.png";
+import Waves from "../../../images/nav-bg.png";
+import { client } from "../../../lib/strapi";
+import type { GetStaticPaths } from "astro";
 
-export function getStaticPaths() {
-    return services.map((service, index) => ({
-        params: {
-            slug: service.slug,
-        },
+export const getStaticPaths = (async () => {
+    const languages = ["lv", "en"];
 
-        props: {
-            service,
-            number: index + 1,
-        },
-    }));
-}
+    const paths = [];
 
-const { service, number } = Astro.props;
+    for (const lang of languages) {
+        const { data: services } = await client.collection("services").find({
+            locale: lang,
+            populate: {
+                ServiceSecond_Section: {
+                    populate: "*",
+                },
+                Gallery: true,
+            },
+        });
 
+        for (const [index, service] of services.entries()) {
+            paths.push({
+                params: {
+                    lang,
+                    slug: service.Slug,
+                },
+                props: {
+                    service,
+                    services,
+                    number: index + 1,
+                },
+            });
+        }
+    }
+
+    return paths;
+}) satisfies GetStaticPaths;
+
+// Получаем язык и slug из URL
+const { lang, slug } = Astro.params;
+
+// Получаем данные из getStaticPaths
+const { service, services, number } = Astro.props;
+
+// Форматируем номер сервиса
 const formattedNumber = String(number).padStart(2, "0");
 
-const currentIndex = services.findIndex((item) => item.slug === service.slug);
+// Находим текущий сервис
+const currentIndex = services.findIndex((item) => item.slug === slug);
 
+// Определяем следующий или предыдущий сервис
 const targetService =
     currentIndex < services.length - 1
         ? services[currentIndex + 1]
         : services[currentIndex - 1];
 
+// Индекс целевого сервиса
 const targetIndex = services.findIndex(
-    (item) => item.slug === targetService.slug,
+    (item) => item.slug === targetService?.slug,
 );
 
+// Форматируем номер целевого сервиса
 const targetNumber = String(targetIndex + 1).padStart(2, "0");
 
+// Проверяем направление навигации
 const isNext = currentIndex < services.length - 1;
+
+const dict = {
+    lv: {
+        viewAll: "Apskatīt visus pakalpojumus",
+    },
+    en: {
+        viewAll: "View all services",
+    },
+};
+const t = dict[lang];
+
+const STRAPI_BASE = import.meta.env.STRAPI_BASE;
 ---
 
-<MainLayout title={service.title} activePage="services">
+<MainLayout title={service.Name} activePage="services">
     <section class="bg-slate-50">
         <div class="relative bg-slate-900 px-6 py-6 lg:px-10">
             <div
@@ -61,13 +105,13 @@ const isNext = currentIndex < services.length - 1;
         >
             <div class="min-w-0">
                 <a
-                    href="/services"
+                    href=`/${lang}/services`
                     class="group mb-4 inline-flex items-center gap-2
          text-sm font-medium text-slate-500
          transition-colors hover:text-sky-900"
                 >
                     <Back />
-                    All services
+                    {t.viewAll}
                 </a>
                 <p class="mb-4 text-sm font-semibold uppercase tracking-[0.25em] text-sky-900">
                     [ {formattedNumber} / Service ]
@@ -77,22 +121,25 @@ const isNext = currentIndex < services.length - 1;
                     class="max-w-xl text-4xl font-medium leading-[1.02] text-slate-950
              sm:text-5xl md:text-6xl lg:text-7xl"
                 >
-                    {service.title}
+                    {service.Name}
                 </h1>
 
                 <p class="mt-7 max-w-xl text-lg leading-8 text-slate-600 md:text-xl">
-                    {service.shortDescription}
+                    {service.Text}
                 </p>
 
                 <p class="mt-5 max-w-xl text-base leading-7 text-slate-500">
-                    {service.description}
+                    {service.Desc}
                 </p>
             </div>
 
             <div class="min-w-0 w-full overflow-hidden">
                 <ServiceGallery
-                    images={service.gallery}
-                    title={service.title}
+                    images={
+                        service.Gallery?.map(
+                            (image) => `${STRAPI_BASE}${image.url}`,
+                        ) ?? []
+                    }
                 />
             </div>
         </div>
@@ -107,58 +154,61 @@ const isNext = currentIndex < services.length - 1;
                     class="mb-4 text-sm font-semibold uppercase
                tracking-[0.25em] text-sky-900"
                 >
-                    [ What we supply ]
+                    {service.ServiceSecond_Section.Name}
                 </p>
 
                 <h2
                     class="max-w-lg text-4xl font-medium leading-[1.05]
                text-slate-950 md:text-5xl"
                 >
-                    {service.itemsTitle}
+                    {service.ServiceSecond_Section.Text}
                 </h2>
 
                 <p class="mt-6 max-w-md text-lg leading-8 text-slate-500">
-                    {service.itemsDescription}
+                    {service.ServiceSecond_Section.Desc}
                 </p>
             </div>
 
             <div>
-                {service.items.map((item, index) => (
-                    <div
-                        class="group relative flex items-center gap-6 py-5 md:first:pt-0 md:py-6
+                {service.ServiceSecond_Section.ServiceOptions.map(
+                    (item, index) => (
+                        <div
+                            class="group relative flex items-center gap-6 py-5 md:first:pt-0 md:py-6
                after:absolute after:bottom-0 after:left-0
                after:h-px after:w-full
                after:bg-gradient-to-r
                after:from-slate-300
                after:via-slate-300/60
                after:to-transparent"
-                    >
-                        <span
-                            class="w-8 shrink-0 text-sm font-semibold
-                 tracking-[0.15em] text-sky-900/60"
                         >
-                            {String(index + 1).padStart(2, "0")}
-                        </span>
+                            <span
+                                class="w-8 shrink-0 text-sm font-semibold
+                 tracking-[0.15em] text-sky-900/60"
+                            >
+                                {String(index + 1).padStart(2, "0")}
+                            </span>
 
-                        <p
-                            class="text-xl font-medium text-slate-800
+                            <p
+                                class="text-xl font-medium text-slate-800
                  transition-colors duration-300
                  group-hover:text-sky-900"
-                        >
-                            {item}
-                        </p>
-                    </div>
-                ))}
+                            >
+                                {item.Name}
+                            </p>
+                        </div>
+                    ),
+                )}
             </div>
         </div>
     </section>
-    <section class="bg-slate-50 px-6 pb-16 pt-8 lg:px-10 lg:pb-20">
+
+    <!-- <section class="bg-slate-50 px-6 pb-16 pt-8 lg:px-10 lg:pb-20">
         <div class="mx-auto w-full max-w-[1440px]">
             <a
                 href={`/services/${targetService.slug}`}
                 class="group relative block min-h-[280px] overflow-hidden rounded-2xl md:min-h-[340px]"
             >
-                <!-- Background image -->
+
                 <img
                     src={targetService.image}
                     alt={targetService.title}
@@ -168,13 +218,13 @@ const isNext = currentIndex < services.length - 1;
                group-hover:scale-[1.04]"
                 />
 
-                <!-- Overlay -->
+
                 <div
                     class="absolute inset-0 bg-gradient-to-r
                from-slate-950/90 via-slate-950/55 to-slate-950/20"
                 ></div>
 
-                <!-- Content -->
+
                 <div
                     class="relative flex min-h-[280px] flex-col justify-between
                px-7 py-7 text-white
@@ -216,7 +266,7 @@ const isNext = currentIndex < services.length - 1;
                             </p>
                         </div>
 
-                        <!-- Arrow -->
+
                         <span
                             class="flex h-14 w-14 shrink-0 items-center justify-center
                    rounded-full border border-white/40
@@ -246,5 +296,5 @@ const isNext = currentIndex < services.length - 1;
                 </div>
             </a>
         </div>
-    </section>
+    </section> -->
 </MainLayout>

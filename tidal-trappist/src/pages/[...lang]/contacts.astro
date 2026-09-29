@@ -6,20 +6,38 @@ import PhoneIcon from "../../components/icons/PhoneIcon.astro";
 import LocationIcon from "../../components/icons/LocationIcon.astro";
 import ClockIcon from "../../components/icons/ClockIcon.astro";
 import EmailIcon from "../../components/icons/EmailIcon.astro";
+import { client } from "../../lib/strapi";
 
 export const getStaticPaths = (() => {
     return [{ params: { lang: "lv" } }, { params: { lang: "en" } }];
 }) satisfies GetStaticPaths;
 
+const STRAPI_BASE = import.meta.env.STRAPI_BASE;
 const rawLang = Astro.params.lang; // "lv" или "en", строго одно из двух
 const lang = rawLang; // можно даже не нужен тернарник, просто = rawLang
+
+const { data: contactdata } = await client.single("contact-page").find({
+    locale: lang,
+    populate: {
+        Img: true,
+        ContactInformation_Section: {
+            populate: {
+                ContactInfo: {
+                    populate: { Logo: true },
+                },
+            },
+        },
+    },
+});
+
+const titles = { lv: "Kontakti", en: "Contacts" };
 ---
 
-<MainLayout title="Contacts" activePage="contacts">
+<MainLayout title={titles[lang]} activePage="contacts">
     <section
         id="home"
         class="relative min-h-screen overflow-hidden bg-cover bg-center"
-        style={`background-image: url(${ContactBg.src})`}
+        style={`background-image: url('${STRAPI_BASE}${contactdata.Img.url}')`}
     >
         <div class="absolute inset-0 bg-black/40"></div>
 
@@ -30,16 +48,15 @@ const lang = rawLang; // можно даже не нужен тернарник,
         <div class="relative py-6 mx-auto grid min-h-[calc(100vh-140px)] w-full max-w-[1440px] items-center gap-12 px-6 pb-12 lg:grid-cols-[1.2fr_0.8fr] lg:px-10">
             <div class="max-w-2xl text-white">
                 <p class="mb-4 text-sm font-semibold uppercase tracking-[0.25em] text-sky-200">
-                    [ Contact us ]
+                    {contactdata.Name}
                 </p>
 
                 <h1 class="text-4xl font-medium leading-[0.95] sm:text-5xl md:text-6xl">
-                    Reliable support for every voyage
+                    {contactdata.Text}
                 </h1>
 
                 <p class="mt-6 max-w-xl text-base leading-7 text-slate-200 md:text-lg">
-                    Contact our team for ship supply requests, delivery
-                    information, and marine service support across Europe.
+                    {contactdata.Desc}
                 </p>
 
                 <button
@@ -47,75 +64,68 @@ const lang = rawLang; // можно даже не нужен тернарник,
                     type="button"
                     class="mt-8 rounded-xl bg-white px-6 py-3 text-lg cursor-pointer font-semibold text-sky-900 transition hover:bg-sky-900 hover:text-white"
                 >
-                    Send a message
+                    {contactdata.Button}
                 </button>
             </div>
 
             <!-- Right card -->
             <div class="rounded-2xl border border-white/20 bg-white/95 p-6 shadow-2xl backdrop-blur-md md:p-8">
                 <h2 class="text-3xl font-semibold text-sky-900">
-                    Contact information
+                    {contactdata.ContactInformation_Section.Text}
                 </h2>
 
                 <div class="mt-8 space-y-7">
-                    <div class="flex gap-4 items-center">
-                        <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-sky-900 text-white">
-                            <LocationIcon />
-                        </div>
+                    {contactdata.ContactInformation_Section.ContactInfo.map(
+                        (item) => (
+                            <div class="flex gap-4 items-center">
+                                <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-sky-900 text-white">
+                                    {item.Logo?.url && (
+                                        <img
+                                            src={
+                                                new URL(
+                                                    item.Logo.url,
+                                                    STRAPI_BASE,
+                                                ).href
+                                            }
+                                            alt={
+                                                item.Logo.alternativeText ?? ""
+                                            }
+                                            width={24}
+                                            height={24}
+                                            class="h-6 w-6 object-contain brightness-0 invert"
+                                        />
+                                    )}
+                                </div>
 
-                        <div>
-                            <h3 class="font-semibold text-slate-900">
-                                Our office
-                            </h3>
-                            <p class="mt-0 text-slate-600">Riga, Latvia</p>
-                        </div>
-                    </div>
-
-                    <div class="flex gap-4 items-center">
-                        <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-sky-900 text-white">
-                            <ClockIcon />
-                        </div>
-
-                        <div>
-                            <h3 class="font-semibold text-slate-900">
-                                Working hours
-                            </h3>
-                            <p class="mt-0 text-slate-600">
-                                Monday–Friday: 09:00–18:00
-                            </p>
-                        </div>
-                    </div>
-                    <div class="flex gap-4 items-center">
-                        <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-sky-900 text-white">
-                            <PhoneIcon />
-                        </div>
-
-                        <div>
-                            <h3 class="font-semibold text-slate-900">Phone</h3>
-                            <a
-                                href="tel:+37100000000"
-                                class="mt-0 block text-slate-600 transition hover:text-sky-900"
-                            >
-                                +371 00 000 000
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="flex gap-4 items-center">
-                        <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-sky-900 text-white">
-                            <EmailIcon />
-                        </div>
-
-                        <div>
-                            <h3 class="font-semibold text-slate-900">Email</h3>
-                            <a
-                                href="mailto:info@vikteh.lv"
-                                class="mt-0 block text-slate-600 transition hover:text-sky-900"
-                            >
-                                info@vikteh.lv
-                            </a>
-                        </div>
-                    </div>
+                                <div>
+                                    <h3 class="font-semibold text-slate-900">
+                                        {item.Name}
+                                    </h3>
+                                    <p class="mt-0 text-slate-600">
+                                        {item.Text}
+                                    </p>
+                                    {item.Phone && (
+                                        <a
+                                            href={`tel:${String(item.Phone).replace(/[^\d+]/g, "")}`}
+                                            class="mt-0 block text-slate-600 hover:underline"
+                                        >
+                                            {item.Phone}
+                                        </a>
+                                    )}
+                                    {item.Email && (
+                                        <a
+                                            href={`mailto:${item.Email}`}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            class="mt-0 block text-slate-600 hover:underline"
+                                        >
+                                            {item.Email}
+                                        </a>
+                                    )}
+                                </div>
+                            </div>
+                        ),
+                    )}
                 </div>
             </div>
         </div>

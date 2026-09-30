@@ -4,7 +4,7 @@ import MainLayout from "../../layouts/MainLayout.astro";
 import Navigation from "../../components/[...lang]/Navigation.astro";
 import FeaturedServices from "../../components/[...lang]/FeaturedServices.astro";
 import Work from "../../components/[...lang]/Work.astro";
-import CtaBg from "../../images/cta-bg.png";
+
 import { client } from "../../lib/strapi";
 
 export const getStaticPaths = (() => {
@@ -195,7 +195,7 @@ const titles = { lv: "Galvenā", en: "Home" };
             <div
                 id="cta-background"
                 class="absolute inset-0 bg-cover bg-center"
-                style={`background-image: url(${CtaBg.src})`}
+                style={`background-image: url('${new URL(homedata.GetInTouch_Section.Img.url, STRAPI_BASE).href}')`}
             ></div>
 
             <!-- Overlay -->

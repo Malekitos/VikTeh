@@ -11,7 +11,9 @@ import { client } from "../lib/strapi";
 export const getStaticPaths = (() => {
     return [{ params: { lang: undefined } }, { params: { lang: "en" } }];
 }) satisfies GetStaticPaths;
-
+import logo from "../components/icons/Logo.png";
+import logo2 from "../components/icons/Logo2.png";
+import logo3 from "../components/icons/Logo.svg";
 const rawLang = Astro.params.lang;
 const lang = rawLang == "en" ? "en" : "lv";
 
@@ -26,8 +28,7 @@ import "aos/dist/aos.css";
 <html lang="lv">
     <head>
         <meta charset="utf-8" />
-        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-        <link rel="icon" href="/favicon.ico" />
+        <link rel="icon" type="image/png" href={logo3.src} />
         <meta name="viewport" content="width=device-width" />
         <meta name="generator" content={Astro.generator} />
         <title>{title}</title>

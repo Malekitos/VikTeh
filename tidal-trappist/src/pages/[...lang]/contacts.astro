@@ -1,12 +1,8 @@
 ---
 import MainLayout from "../../layouts/MainLayout.astro";
 import Navigation from "../../components/[...lang]/Navigation.astro";
-import ContactBg from "../../images/bg-contacts.png";
-import PhoneIcon from "../../components/icons/PhoneIcon.astro";
-import LocationIcon from "../../components/icons/LocationIcon.astro";
-import ClockIcon from "../../components/icons/ClockIcon.astro";
-import EmailIcon from "../../components/icons/EmailIcon.astro";
 import { client } from "../../lib/strapi";
+import type { GetStaticPaths } from "astro";
 
 export const getStaticPaths = (() => {
     return [{ params: { lang: "lv" } }, { params: { lang: "en" } }];

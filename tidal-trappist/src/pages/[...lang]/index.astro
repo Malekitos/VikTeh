@@ -244,7 +244,7 @@ const titles = { lv: "Galvenā", en: "Home" };
                     </div>
 
                     <a
-                        href="/contacts"
+                        href={`/${lang === "en" ? "en" : "lv"}/contacts`}
                         class="group inline-flex w-fit shrink-0
                  items-center gap-1 md:gap-2 rounded-xl
                  bg-white px-4 py-2

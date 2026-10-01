@@ -127,10 +127,10 @@ export async function onRequest({ request, env }: Context): Promise<Response> {
       },
       body: JSON.stringify({
         data: {
-          Name: fields.name,
-          Phone: fields.phone,
-          Email: fields.email,
-          Message: fields.message,
+          name: fields.name,
+          phone: fields.phone,
+          email: fields.email,
+          message: fields.message,
         },
       }),
       signal: controller.signal,

@@ -105,7 +105,7 @@ const STRAPI_BASE = import.meta.env.STRAPI_BASE;
                                 </button>
 
                                 <a
-                                    href={`/services/${service.slug}`}
+                                    href={`/${lang}/services/${service.Slug}`}
                                     class="service-arrow ml-auto flex h-11 w-11 shrink-0 items-center
                                            justify-center rounded-full border border-slate-300
                                            text-sky-900 transition-all duration-300
@@ -183,7 +183,7 @@ const STRAPI_BASE = import.meta.env.STRAPI_BASE;
             <!-- Image -->
             <div class="hidden lg:block">
                 <a
-                    href={`/services/${data.MainService.slug}`}
+                    href={`/${lang}/services/${data.MainService.Slug}`}
                     class="group relative block h-[450px] overflow-hidden rounded-2xl"
                 >
                     <img

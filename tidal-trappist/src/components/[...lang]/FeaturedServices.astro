@@ -71,7 +71,7 @@ const STRAPI_BASE = import.meta.env.STRAPI_BASE;
             <div class="flex flex-col">
                 {data.Services.map((service, index) => (
                     <>
-                        <a href={`/services/${service.Slug}`}>
+                        <a href={`${lang}/services/${service.Slug}`}>
                             <div
                                 class:list={[
                                     "service-item group relative flex min-h-[92px] items-center border-b border-slate-300",

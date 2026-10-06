@@ -12,18 +12,11 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@sensinum/astro-strapi-blocks": "^1.5.0",
-    "@strapi/blocks-react-renderer": "^1.0.2",
     "@strapi/client": "^1.6.2",
     "@tailwindcss/vite": "^4.3.3",
-    "@types/react-dom": "^19.3.0",
     "astro": "^7.3.5",
     "blocks-html-renderer": "^1.0.7",
     "flyonui": "^2.4.1",
     "tailwindcss": "^4.3.3"
-  },
-  "devDependencies": {
-    "@tailwindcss/typography": "^0.5.20",
-    "wrangler": "^4.144.0"
   }
 }

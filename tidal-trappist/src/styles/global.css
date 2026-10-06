@@ -1,5 +1,5 @@
 @import "tailwindcss";
-@plugin "@tailwindcss/typography";
+/*@plugin "@tailwindcss/typography";*/
 @plugin "flyonui";
 @import "flyonui/variants.css"; /* Require only if you want to use FlyonUI JS component */
 

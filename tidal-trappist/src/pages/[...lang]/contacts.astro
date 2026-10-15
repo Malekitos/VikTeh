@@ -26,10 +26,11 @@ const { data: contactdata } = await client.single("contact-page").find({
     },
 });
 
-const titles = { lv: "Kontakti", en: "Contacts" };
+const titles = { lv: "Kontakti - VikTeh", en: "Contacts - VikTeh" };
 ---
 
 <MainLayout title={titles[lang]} activePage="contacts">
+    <meta name="description" content={contactdata.Text} />
     <section
         id="home"
         class="relative min-h-screen overflow-hidden bg-cover bg-center"

@@ -43,10 +43,12 @@ const { data: homedata } = await client.single("home-page").find({
 });
 
 const STRAPI_BASE = import.meta.env.STRAPI_BASE;
-const titles = { lv: "Galvenā", en: "Home" };
+const titles = { lv: "Galvenā - VikTeh", en: "Home - VikTeh" };
 ---
 
 <MainLayout title={titles[lang]} activePage="home">
+    <meta name="description" content={homedata.Hero_Section.heroDesc} />
+
     <section
         id="home"
         class="relative min-h-screen overflow-hidden bg-cover bg-center"

@@ -13,7 +13,7 @@ const lang = rawLang; // можно даже не нужен тернарник,
 import { client } from "../../lib/strapi";
 
 const STRAPI_BASE = import.meta.env.STRAPI_BASE;
-const titles = { lv: "Pakalpojumi", en: "Services" };
+const titles = { lv: "Pakalpojumi - VikTeh", en: "Services - VikTeh" };
 
 const { data: servicedata } = await client.single("service-page").find({
     locale: lang,
@@ -34,6 +34,8 @@ const { data: services } = await client.collection("services").find({
 ---
 
 <MainLayout title={titles[lang]} activePage="services">
+    <meta name="description" content={servicedata.Hero_Section.heroDesc} />
+
     <section
         id="home"
         class="relative flex min-h-[360px] flex-col overflow-hidden bg-cover bg-center md:min-h-[390px] lg:min-h-[400px]"

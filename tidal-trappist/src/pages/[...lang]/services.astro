@@ -13,7 +13,10 @@ const lang = rawLang; // можно даже не нужен тернарник,
 import { client } from "../../lib/strapi";
 
 const STRAPI_BASE = import.meta.env.STRAPI_BASE;
-const titles = { lv: "Pakalpojumi - VikTeh", en: "Services - VikTeh" };
+const titles = {
+    lv: "Pakalpojumi - ViktehBaltic",
+    en: "Services - ViktehBaltic",
+};
 
 const { data: servicedata } = await client.single("service-page").find({
     locale: lang,
